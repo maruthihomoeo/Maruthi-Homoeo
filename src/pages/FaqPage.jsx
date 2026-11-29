@@ -63,16 +63,9 @@ export default function FaqPage({ onOpenWhatsApp }) {
           Frequently Asked Questions
         </h1>
 
-        <p className="text-muted text-xs sm:text-base max-w-2xl mx-auto leading-relaxed line-clamp-2 sm:line-clamp-none">
-          Transparent answers on genuine German dilutions, zero-steroid safety, online courier orders, and 1-on-1 constitutional doctor care in Rajajinagar.
+        <p className="text-muted text-xs sm:text-base max-w-2xl mx-auto leading-relaxed">
+          Quick answers on genuine German dilutions, orders, courier delivery, and doctor consultations.
         </p>
-
-        {/* Quick Value Pills (Desktop/Tablet) */}
-        <div className="hidden sm:flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-sage-900 font-medium">
-          <span className="px-3 py-1 rounded-lg bg-white border border-sand">🌿 100% Zero Steroids</span>
-          <span className="px-3 py-1 rounded-lg bg-white border border-sand">🇩🇪 Genuine Reckeweg &amp; Schwabe</span>
-          <span className="px-3 py-1 rounded-lg bg-white border border-sand">📦 Bengaluru &amp; Pan-India Delivery</span>
-        </div>
       </div>
 
       {/* 2. Search & Category Filter Controls */}

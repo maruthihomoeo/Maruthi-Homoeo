@@ -101,7 +101,6 @@ export default function TreatmentCardsCarousel({
   };
 
   const dragOffset = dragX / Math.max(stepX, 160);
-  const currentTreatment = items[safeIndex];
 
   return (
     <div
@@ -275,8 +274,8 @@ export default function TreatmentCardsCarousel({
       {/* Bottom Controls: Mobile Swipe Controls + Clickable Dots */}
       {total > 1 && (
         <div className="flex flex-col items-center gap-3">
-          {/* Mobile Swipe Hint + Prev/Next Buttons */}
-          <div className="flex md:hidden items-center justify-center gap-3">
+          {/* Mobile Prev/Next Buttons */}
+          <div className="flex md:hidden items-center justify-center gap-4">
             <button
               type="button"
               onClick={goPrev}
@@ -287,9 +286,6 @@ export default function TreatmentCardsCarousel({
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
             </button>
-            <span className="text-[11px] font-medium text-muted px-2">
-              &larr; Swipe left or right &rarr;
-            </span>
             <button
               type="button"
               onClick={goNext}
@@ -320,10 +316,6 @@ export default function TreatmentCardsCarousel({
               );
             })}
           </div>
-
-          <p className="hidden md:block text-xs text-muted">
-            <strong className="text-ink">{currentTreatment?.title}</strong> · Click arrows or any side card to rotate
-          </p>
         </div>
       )}
     </div>

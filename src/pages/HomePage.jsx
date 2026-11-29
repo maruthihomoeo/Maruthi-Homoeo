@@ -395,14 +395,11 @@ export default function HomePage({ onOpenWhatsApp }) {
       <section className="bg-white py-10 sm:py-14 border-b border-sand/70">
           <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="space-y-1.5 max-w-xl">
+              <div className="space-y-1 max-w-xl">
                 <span className="text-xs font-bold uppercase tracking-widest text-saffron-500">Treatments &amp; Specialties</span>
                 <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-ink">
                   Explore Tailored Care
                 </h2>
-                <p className="text-sm text-muted">
-                  Swipe left or right on mobile, or click the arrows and side cards on desktop to browse in 3D Coverflow.
-                </p>
               </div>
               <button
                 type="button"
@@ -455,10 +452,9 @@ export default function HomePage({ onOpenWhatsApp }) {
       <section className="bg-white py-10 sm:py-14 border-b border-sand/70">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <span className="text-xs font-semibold uppercase tracking-widest text-saffron-500">FAQ</span>
             <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-ink">Quick Answers</h2>
-            <p className="text-sm text-muted">Common questions about homoeopathic consultations and medicine dispensing.</p>
           </div>
           <button
             type="button"
@@ -499,35 +495,39 @@ export default function HomePage({ onOpenWhatsApp }) {
       {/* ============================================================== */}
       <section className="bg-[#F4F5F4] py-10 sm:py-14">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="bg-sage-800 border-t-4 border-saffron-500 text-white p-8 sm:p-12 rounded-3xl space-y-6 text-center relative overflow-hidden shadow-xl">
-          <div className="max-w-2xl mx-auto space-y-3 relative z-10">
-            <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-white">
-              Start Your Healing Journey Today
-            </h2>
-            <p className="text-sm sm:text-base text-sage-100 max-w-xl mx-auto leading-relaxed">
-              Consult with our classical homoeopath at {CLINIC_INFO.shortName}, {CLINIC_INFO.locality}, or schedule a video session from home.
-            </p>
+          <div className="bg-gradient-to-br from-white via-saffron-50/50 to-sage-50/70 border border-sand p-8 sm:p-12 rounded-3xl space-y-6 text-center relative overflow-hidden shadow-md">
+            <div className="max-w-2xl mx-auto space-y-3 relative z-10">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-[11px] font-semibold uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-saffron-500" />
+                <span>In-Clinic &amp; Online Consultation</span>
+              </span>
+              <h2 className="font-serif text-2xl sm:text-4xl font-semibold text-ink">
+                Start Your Healing Journey Today
+              </h2>
+              <p className="text-sm sm:text-base text-muted max-w-xl mx-auto leading-relaxed">
+                Consult in-clinic in {CLINIC_INFO.locality} or book a video session from home.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 relative z-10">
+              <button
+                type="button"
+                onClick={() => navigateTo('contact')}
+                className="bg-saffron-500 hover:bg-saffron-600 text-white text-sm font-semibold px-6 py-3 rounded-xl shadow-sm transition-colors cursor-pointer"
+              >
+                Enquire / Visit Store
+              </button>
+              <button
+                type="button"
+                onClick={onOpenWhatsApp}
+                className="bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold px-6 py-3 rounded-xl shadow-sm transition-colors flex items-center gap-2 cursor-pointer"
+              >
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 2c-5.51 0-9.99 4.478-9.99 9.99 0 1.761.459 3.48 1.332 5l-1.413 5.161 5.289-1.387a9.96 9.96 0 004.782 1.216h.004c5.509 0 9.99-4.479 9.99-9.99 0-2.668-1.039-5.177-2.925-7.064A9.923 9.923 0 0012.031 2z" />
+                </svg>
+                Chat on WhatsApp
+              </button>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 relative z-10">
-            <button
-              type="button"
-              onClick={() => navigateTo('contact')}
-              className="bg-saffron-500 hover:bg-saffron-600 text-white text-sm font-semibold px-6 py-3 rounded-xl shadow transition-colors cursor-pointer"
-            >
-              Enquire / Visit Store
-            </button>
-            <button
-              type="button"
-              onClick={onOpenWhatsApp}
-              className="bg-white hover:bg-sage-50 text-sage-600 text-sm font-semibold px-6 py-3 rounded-xl shadow transition-colors flex items-center gap-2 cursor-pointer"
-            >
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12.031 2c-5.51 0-9.99 4.478-9.99 9.99 0 1.761.459 3.48 1.332 5l-1.413 5.161 5.289-1.387a9.96 9.96 0 004.782 1.216h.004c5.509 0 9.99-4.479 9.99-9.99 0-2.668-1.039-5.177-2.925-7.064A9.923 9.923 0 0012.031 2z" />
-              </svg>
-              Chat on WhatsApp
-            </button>
-          </div>
-        </div>
         </div>
       </section>
     </div>

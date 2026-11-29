@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { CLINIC_INFO } from '../../data/clinicData';
 
 // Genuine, verified Google patient reviews directly from Maruthi Homoeo Centre Google Business Profile
@@ -128,34 +128,93 @@ const GOOGLE_REVIEWS = [
 ];
 
 export default function GoogleReviewsWidget() {
-  const [isPaused, setIsPaused] = useState(false);
+  const [isHoverPaused, setIsHoverPaused] = useState(false);
+  const [isManualPaused, setIsManualPaused] = useState(false);
   const scrollContainerRef = useRef(null);
+  const rafRef = useRef(null);
+  const lastTimeRef = useRef(null);
+  const resumeTimerRef = useRef(null);
 
   const placeId = CLINIC_INFO.googlePlaceId;
   const writeReviewUrl = `https://search.google.com/local/writereview?placeid=${placeId}`;
   const allReviewsUrl = CLINIC_INFO.googleMapsUrl;
 
-  // Infinite duplicate list to ensure perfectly seamless loop
   const loopReviews = [...GOOGLE_REVIEWS, ...GOOGLE_REVIEWS];
+  const isPaused = isHoverPaused || isManualPaused;
 
-  // Manual scroll controls
-  const handleScrollLeft = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: -340, behavior: 'smooth' });
-    }
-  };
+  const pauseTemporarily = useCallback((ms = 2600) => {
+    setIsManualPaused(true);
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => {
+      setIsManualPaused(false);
+    }, ms);
+  }, []);
 
-  const handleScrollRight = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: 340, behavior: 'smooth' });
+  useEffect(() => {
+    return () => {
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    };
+  }, []);
+
+  // Real scrollLeft animation so both auto-scroll and arrow buttons work together seamlessly
+  useEffect(() => {
+    if (isPaused) {
+      lastTimeRef.current = null;
+      return;
     }
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const speedPxPerSec = 34;
+
+    const step = (timestamp) => {
+      const el = scrollContainerRef.current;
+      if (!el) return;
+
+      if (lastTimeRef.current !== null) {
+        const dt = Math.min((timestamp - lastTimeRef.current) / 1000, 0.05);
+        el.scrollLeft += speedPxPerSec * dt;
+
+        const halfWidth = el.scrollWidth / 2;
+        if (halfWidth > 0 && el.scrollLeft >= halfWidth) {
+          el.scrollLeft -= halfWidth;
+        }
+      }
+
+      lastTimeRef.current = timestamp;
+      rafRef.current = window.requestAnimationFrame(step);
+    };
+
+    rafRef.current = window.requestAnimationFrame(step);
+    return () => {
+      if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+      lastTimeRef.current = null;
+    };
+  }, [isPaused]);
+
+  const handleScrollStep = (direction) => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+
+    pauseTemporarily(2600);
+    const halfWidth = el.scrollWidth / 2;
+    if (direction < 0 && el.scrollLeft <= 10 && halfWidth > 0) {
+      el.scrollLeft += halfWidth;
+    } else if (direction > 0 && halfWidth > 0 && el.scrollLeft >= halfWidth) {
+      el.scrollLeft -= halfWidth;
+    }
+
+    el.scrollBy({ left: direction * 360, behavior: 'smooth' });
   };
 
   return (
     <section className="bg-[#F4F5F4] py-10 sm:py-14 border-b border-sand/70 overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
         {/* Top Header Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-sand shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-sand shadow-sm flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
             {/* Google "G" Badge */}
             <div className="w-14 h-14 rounded-2xl bg-white shadow-sm border border-sand flex items-center justify-center shrink-0">
@@ -182,40 +241,40 @@ export default function GoogleReviewsWidget() {
                 EXCELLENT · Verified Google Reviews
               </p>
               <p className="text-xs text-muted">
-                Authentic Google feedback from patrons of {CLINIC_INFO.legalName}, Rajajinagar
+                Patient feedback from {CLINIC_INFO.shortName}, {CLINIC_INFO.locality}
               </p>
             </div>
           </div>
 
-          {/* Action CTAs & Controls */}
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          {/* Action CTAs & Working Scroll Controls */}
+          <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5 shrink-0">
             <a
               href={writeReviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
               </svg>
-              Write a Review on Google
+              Write a Review
             </a>
             <a
               href={allReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-sage-50 text-ink border border-sand text-xs font-medium transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-sage-50 text-ink border border-sand text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
             >
-              View on Google Maps &rarr;
+              Google Maps &rarr;
             </a>
 
             {/* Slider Manual Controls */}
-            <div className="hidden sm:flex items-center gap-1.5 pl-2">
+            <div className="hidden sm:flex items-center gap-1.5 pl-1 shrink-0">
               <button
                 type="button"
-                onClick={handleScrollLeft}
+                onClick={() => handleScrollStep(-1)}
                 aria-label="Previous reviews"
-                className="w-9 h-9 rounded-xl border border-sand bg-white hover:bg-sage-50 text-ink flex items-center justify-center cursor-pointer transition-colors"
+                className="w-9 h-9 rounded-xl border border-sand bg-white hover:bg-saffron-50 hover:border-saffron-300 text-ink flex items-center justify-center cursor-pointer transition-colors active:scale-95"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -223,9 +282,9 @@ export default function GoogleReviewsWidget() {
               </button>
               <button
                 type="button"
-                onClick={handleScrollRight}
+                onClick={() => handleScrollStep(1)}
                 aria-label="Next reviews"
-                className="w-9 h-9 rounded-xl border border-sand bg-white hover:bg-sage-50 text-ink flex items-center justify-center cursor-pointer transition-colors"
+                className="w-9 h-9 rounded-xl border border-sand bg-white hover:bg-saffron-50 hover:border-saffron-300 text-ink flex items-center justify-center cursor-pointer transition-colors active:scale-95"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -236,21 +295,20 @@ export default function GoogleReviewsWidget() {
         </div>
       </div>
 
-      {/* Infinite Scrolling Loop Track */}
+      {/* Infinite Scrolling & Arrow-Controllable Loop Track */}
       <div
-        className="reviews-marquee-wrap relative w-full overflow-hidden mt-6 py-2"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
+        className="relative w-full mt-6 py-2"
+        onMouseEnter={() => setIsHoverPaused(true)}
+        onMouseLeave={() => setIsHoverPaused(false)}
+        onTouchStart={() => pauseTemporarily(3000)}
       >
         {/* Soft edge blur masks */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-r from-[#F4F5F4] to-transparent z-10" />
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-l from-[#F4F5F4] to-transparent z-10" />
+        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-10 sm:w-24 bg-gradient-to-r from-[#F4F5F4] to-transparent z-10" />
+        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 sm:w-24 bg-gradient-to-l from-[#F4F5F4] to-transparent z-10" />
 
         <div
           ref={scrollContainerRef}
-          className={`reviews-marquee-track flex gap-5 whitespace-normal ${
-            isPaused ? 'animation-paused' : ''
-          }`}
+          className="no-scrollbar flex gap-5 overflow-x-auto px-4 sm:px-6"
         >
           {loopReviews.map((r, index) => (
             <div
@@ -301,7 +359,7 @@ export default function GoogleReviewsWidget() {
 
                 {/* Exact Review Text */}
                 <p className="text-xs text-ink/90 leading-relaxed italic whitespace-pre-line line-clamp-5">
-                  "{r.text}"
+                  &ldquo;{r.text}&rdquo;
                 </p>
 
                 {/* Owner response if available */}
@@ -310,7 +368,7 @@ export default function GoogleReviewsWidget() {
                     <span className="font-semibold text-sage-800 text-[10px] uppercase tracking-wider block">
                       Response from the owner
                     </span>
-                    <p className="italic text-muted">"{r.ownerResponse}"</p>
+                    <p className="italic text-muted">&ldquo;{r.ownerResponse}&rdquo;</p>
                   </div>
                 )}
               </div>
@@ -335,18 +393,6 @@ export default function GoogleReviewsWidget() {
             </div>
           ))}
         </div>
-      </div>
-
-      <div className="text-center text-xs text-muted mt-2">
-        <span>Hover over any review card to pause the scroll · </span>
-        <a
-          href={writeReviewUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-saffron-600 font-semibold hover:underline"
-        >
-          Share your experience on Google
-        </a>
       </div>
     </section>
   );

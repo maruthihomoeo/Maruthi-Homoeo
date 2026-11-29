@@ -5,8 +5,16 @@ import BrandLogo from '../common/BrandLogo';
 export default function Header() {
   const { activePage, navigateTo } = useNavigation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isRevealingMenu, setIsRevealingMenu] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
+  const revealTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (revealTimerRef.current) clearTimeout(revealTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -44,17 +52,40 @@ export default function Header() {
     { id: 'contact', label: 'Contact Us' }
   ];
 
+  const closeMenuWithReveal = () => {
+    if (revealTimerRef.current) clearTimeout(revealTimerRef.current);
+    setMobileMenuOpen(false);
+    setIsRevealingMenu(true);
+    revealTimerRef.current = setTimeout(() => {
+      setIsRevealingMenu(false);
+      revealTimerRef.current = null;
+    }, 520);
+  };
+
+  const handleToggleMenu = () => {
+    if (mobileMenuOpen) {
+      closeMenuWithReveal();
+    } else {
+      if (revealTimerRef.current) clearTimeout(revealTimerRef.current);
+      setIsRevealingMenu(false);
+      setMobileMenuOpen(true);
+    }
+  };
+
   const handleNavClick = (pageId) => {
     navigateTo(pageId);
-    setMobileMenuOpen(false);
+    if (mobileMenuOpen) {
+      closeMenuWithReveal();
+    }
   };
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-alabaster/95 backdrop-blur border-b border-sand transition-all duration-300 ease-in-out ${isVisible || mobileMenuOpen
-        ? 'opacity-100 translate-y-0'
-        : 'opacity-0 -translate-y-full pointer-events-none'
-        }`}
+      className={`sticky top-0 z-40 bg-alabaster/95 backdrop-blur border-b border-sand transition-all duration-300 ease-in-out ${
+        isVisible || mobileMenuOpen
+          ? 'opacity-100 translate-y-0'
+          : 'opacity-0 -translate-y-full pointer-events-none'
+      }`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Brand Logo */}
@@ -76,8 +107,9 @@ export default function Header() {
                 key={link.id}
                 type="button"
                 onClick={() => handleNavClick(link.id)}
-                className={`nav-link py-1 hover:text-saffron-600 transition-colors cursor-pointer ${isActive ? 'active text-sage-700 font-semibold border-b-2 border-saffron-500' : ''
-                  }`}
+                className={`nav-link py-1 hover:text-saffron-600 transition-colors cursor-pointer ${
+                  isActive ? 'active text-sage-700 font-semibold border-b-2 border-saffron-500' : ''
+                }`}
               >
                 {link.label}
               </button>
@@ -85,7 +117,7 @@ export default function Header() {
           })}
         </nav>
 
-        {/* CTA & Mobile Toggle */}
+        {/* CTA & Custom Animated Mobile Toggle */}
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -96,25 +128,34 @@ export default function Header() {
           </button>
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg border border-sand text-ink hover:bg-sage-50 focus:outline-none"
-            aria-label="Toggle Menu"
+            onClick={handleToggleMenu}
+            className={`md:hidden p-2 rounded-xl transition-colors focus:outline-none cursor-pointer ${
+              mobileMenuOpen ? 'bg-saffron-50/70' : 'hover:bg-sage-50/70'
+            }`}
+            aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
             aria-expanded={mobileMenuOpen}
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              {mobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
+            <span
+              className={`hamburger-icon relative w-5 h-5 flex items-center ${
+                mobileMenuOpen ? 'is-open' : isRevealingMenu ? 'is-revealing' : ''
+              }`}
+              aria-hidden="true"
+            >
+              <span className="hamburger-bar hamburger-bar-1" />
+              <span className="hamburger-bar hamburger-bar-2" />
+              <span className="hamburger-bar hamburger-bar-3" />
+            </span>
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-t border-sand bg-alabaster px-4 py-3 space-y-1">
+      {/* Animated Mobile Navigation Drawer */}
+      <div
+        className={`md:hidden overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          mobileMenuOpen ? 'max-h-96 opacity-100 border-t border-sand' : 'max-h-0 opacity-0'
+        } bg-alabaster`}
+      >
+        <div className="px-4 py-3 space-y-1">
           {navLinks.map((link) => {
             const isActive = activePage === link.id;
             return (
@@ -122,8 +163,11 @@ export default function Header() {
                 key={link.id}
                 type="button"
                 onClick={() => handleNavClick(link.id)}
-                className={`mobile-nav-link w-full text-left block px-3 py-2 rounded-lg text-sm font-medium cursor-pointer ${isActive ? 'bg-saffron-50 text-saffron-600 border-l-4 border-saffron-500 font-semibold' : 'text-ink hover:bg-sage-50'
-                  }`}
+                className={`mobile-nav-link w-full text-left block px-3 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors ${
+                  isActive
+                    ? 'bg-saffron-50 text-saffron-600 border-l-4 border-saffron-500 font-semibold'
+                    : 'text-ink hover:bg-sage-50'
+                }`}
               >
                 {link.label}
               </button>
@@ -139,7 +183,7 @@ export default function Header() {
             </button>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

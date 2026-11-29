@@ -173,9 +173,6 @@ export default function AboutPage() {
               How Your Healing Pathway Unfolds
             </h2>
           </div>
-          <span className="text-[11px] text-muted font-medium">
-            Interactive protocol · Select stage to explore
-          </span>
         </div>
 
         {/* Interactive Step Switcher Tabs with Animated Progress Line */}
@@ -250,7 +247,16 @@ export default function AboutPage() {
                 key={i}
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-alabaster border border-sand/60 text-ink/80 text-[11px] font-medium"
               >
-                <span className="text-sage-600 font-bold">&check;</span>
+                <svg
+                  className="w-3.5 h-3.5 text-sage-600 shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
                 {item}
               </span>
             ))}

@@ -1,7 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useNavigation } from '../context';
 import { CLINIC_INFO, TREATMENTS, TREATMENT_CATEGORIES } from '../data/clinicData';
-import TreatmentCardsCarousel from '../components/common/TreatmentCardsCarousel';
 
 const ITEMS_PER_PAGE = 6;
 
@@ -45,7 +44,6 @@ export default function TreatmentsPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'carousel'
   const gridTopRef = useRef(null);
 
   // Pre-calculate category item counts for clear UX
@@ -113,16 +111,9 @@ export default function TreatmentsPage() {
             Targeted Treatments &amp; Tailored Remedies
           </h1>
 
-          <p className="text-muted text-xs sm:text-base leading-relaxed line-clamp-3 sm:line-clamp-none">
-            From diabetes support, kidney stones, and joint arthritis to dermatological allergies, pediatric immunity, and hormonal balance, Maruthi Homoeo Centre delivers constitutional homoeopathic care without steroid suppression or habit formation.
+          <p className="text-muted text-xs sm:text-base leading-relaxed">
+            Constitutional homoeopathic care for metabolic, renal, digestive, joint, skin, respiratory, women&apos;s, and pediatric health — without steroid suppression.
           </p>
-
-          {/* Value Badges (Hidden on extra-small mobile to surface search/treatments faster) */}
-          <div className="hidden sm:flex flex-wrap items-center gap-2 pt-1 text-xs text-sage-900 font-medium">
-            <span className="px-3 py-1 rounded-lg bg-white border border-sand">🌿 100% Non-Steroidal</span>
-            <span className="px-3 py-1 rounded-lg bg-white border border-sand">🇩🇪 German Reckeweg &amp; Schwabe</span>
-            <span className="px-3 py-1 rounded-lg bg-white border border-sand">⏱️ 30–45m Case-Taking</span>
-          </div>
         </div>
 
         {/* Hero Visual Card (First on mobile, compact height) */}
@@ -196,11 +187,9 @@ export default function TreatmentsPage() {
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 text-xs text-muted font-medium px-0.5">
+          <div className="flex items-center justify-between sm:justify-end gap-2 text-xs text-muted font-medium px-0.5">
             <span>
-              {viewMode === 'carousel'
-                ? `${filteredTreatments.length} ${filteredTreatments.length === 1 ? 'condition' : 'conditions'} in Coverflow`
-                : `Showing ${filteredTreatments.length === 0 ? 0 : startIdx + 1}–${Math.min(startIdx + ITEMS_PER_PAGE, filteredTreatments.length)} of ${filteredTreatments.length} conditions`}
+              Showing {filteredTreatments.length === 0 ? 0 : startIdx + 1}–{Math.min(startIdx + ITEMS_PER_PAGE, filteredTreatments.length)} of {filteredTreatments.length} conditions
             </span>
             {(selectedCategory !== 'All' || searchTerm) && (
               <button
@@ -209,35 +198,11 @@ export default function TreatmentsPage() {
                   handleCategorySelect('All');
                   handleSearchChange('');
                 }}
-                className="text-saffron-600 hover:text-saffron-700 font-semibold underline underline-offset-2 cursor-pointer"
+                className="text-saffron-600 hover:text-saffron-700 font-semibold underline underline-offset-2 ml-2 cursor-pointer"
               >
                 Reset
               </button>
             )}
-            <div className="inline-flex items-center p-0.5 rounded-xl bg-alabaster border border-sand shrink-0">
-              <button
-                type="button"
-                onClick={() => setViewMode('grid')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
-                  viewMode === 'grid'
-                    ? 'bg-sage-800 text-white shadow-2xs'
-                    : 'text-muted hover:text-ink'
-                }`}
-              >
-                Grid
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('carousel')}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
-                  viewMode === 'carousel'
-                    ? 'bg-saffron-500 text-white shadow-2xs'
-                    : 'text-muted hover:text-ink'
-                }`}
-              >
-                Coverflow
-              </button>
-            </div>
           </div>
         </div>
 
@@ -366,15 +331,6 @@ export default function TreatmentsPage() {
           >
             Show All Treatments
           </button>
-        </div>
-      ) : viewMode === 'carousel' ? (
-        <div className="rounded-3xl bg-white border border-sand py-6 px-4 sm:p-8 shadow-xs">
-          <TreatmentCardsCarousel
-            key={`${selectedCategory}-${q}`}
-            items={filteredTreatments}
-            onSelectItem={handleInquire}
-            ctaLabel="Enquire About This Care"
-          />
         </div>
       ) : (
         <>
