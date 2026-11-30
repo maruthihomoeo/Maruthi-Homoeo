@@ -104,69 +104,96 @@ export default function ContactPage() {
         </p>
       </div>
 
-      {/* 3 Quick Contact Actions: Compact 3-col dock on mobile, full cards on sm+ */}
-      <div className="grid grid-cols-3 gap-2 sm:gap-4">
-        {/* Phone - Direct Call Redirect */}
-        <a
-          href={`tel:${CLINIC_INFO.phoneRaw}`}
-          aria-label={`Call Pharmacy Desk at ${CLINIC_INFO.phone}`}
-          className="p-3 sm:p-5 rounded-2xl bg-white border border-sand hover:border-sage-500 hover:shadow-sm transition-all group flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-3.5 cursor-pointer active:scale-95 sm:active:scale-100"
-        >
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sage-100 text-sage-800 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform text-base sm:text-lg">
-            📞
-          </div>
-          <div>
-            <p className="text-[11px] sm:text-xs font-semibold text-ink sm:text-muted sm:uppercase sm:tracking-wider">
-              <span className="sm:hidden">Call Desk</span>
-              <span className="hidden sm:inline">Call Pharmacy Desk</span>
-            </p>
-            <p className="text-[10px] sm:text-sm font-bold text-sage-800 sm:text-ink mt-0.5 leading-tight">{CLINIC_INFO.phone}</p>
-            <p className="hidden sm:block text-[11px] text-muted font-medium mt-0.5">Alt: {CLINIC_INFO.phoneSecondary}</p>
-          </div>
-        </a>
+      {/* Quick Contact Actions: Compact 3-col dock + full-width Email highlight bar */}
+      <div className="space-y-2.5 sm:space-y-3">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
+          {/* Phone - Direct Call Redirect */}
+          <a
+            href={`tel:${CLINIC_INFO.phoneRaw}`}
+            aria-label={`Call Pharmacy Desk at ${CLINIC_INFO.phone}`}
+            className="p-3 sm:p-5 rounded-2xl bg-white border border-sand hover:border-sage-500 hover:shadow-sm transition-all group flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-3.5 cursor-pointer active:scale-95 sm:active:scale-100"
+          >
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sage-100 text-sage-800 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform text-base sm:text-lg">
+              📞
+            </div>
+            <div>
+              <p className="text-[11px] sm:text-xs font-semibold text-ink sm:text-muted sm:uppercase sm:tracking-wider">
+                <span className="sm:hidden">Call Desk</span>
+                <span className="hidden sm:inline">Call Pharmacy Desk</span>
+              </p>
+              <p className="text-[10px] sm:text-sm font-bold text-sage-800 sm:text-ink mt-0.5 leading-tight">{CLINIC_INFO.phone}</p>
+              <p className="hidden sm:block text-[11px] text-muted font-medium mt-0.5">Alt: {CLINIC_INFO.phoneSecondary}</p>
+            </div>
+          </a>
 
-        {/* WhatsApp */}
-        <a
-          href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodeURIComponent(
-            'Hello! I would like to enquire about homoeopathic medicines / consultation at Maruthi Homoeo Centre.'
-          )}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="p-3 sm:p-5 rounded-2xl bg-white border border-sand hover:border-sage-600 hover:shadow-sm transition-all group flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-3.5 active:scale-95 sm:active:scale-100"
-        >
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform text-base sm:text-lg">
-            💬
-          </div>
-          <div>
-            <p className="text-[11px] sm:text-xs font-semibold text-ink sm:text-muted sm:uppercase sm:tracking-wider">
-              <span className="sm:hidden">WhatsApp</span>
-              <span className="hidden sm:inline">WhatsApp Quick Chat</span>
-            </p>
-            <p className="hidden sm:block text-sm font-bold text-ink mt-0.5">Instant Enquiry</p>
-            <p className="hidden sm:block text-[11px] text-sage-600 font-medium mt-0.5">Send prescriptions &rarr;</p>
-            <p className="sm:hidden text-[10px] text-sage-600 font-medium">Quick chat</p>
-          </div>
-        </a>
+          {/* WhatsApp */}
+          <a
+            href={`https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodeURIComponent(
+              'Hello! I would like to enquire about homoeopathic medicines / consultation at Maruthi Homoeo Centre.'
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-3 sm:p-5 rounded-2xl bg-white border border-sand hover:border-sage-600 hover:shadow-sm transition-all group flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-3.5 active:scale-95 sm:active:scale-100"
+          >
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform text-base sm:text-lg">
+              💬
+            </div>
+            <div>
+              <p className="text-[11px] sm:text-xs font-semibold text-ink sm:text-muted sm:uppercase sm:tracking-wider">
+                <span className="sm:hidden">WhatsApp</span>
+                <span className="hidden sm:inline">WhatsApp Quick Chat</span>
+              </p>
+              <p className="hidden sm:block text-sm font-bold text-ink mt-0.5">Instant Enquiry</p>
+              <p className="hidden sm:block text-[11px] text-sage-600 font-medium mt-0.5">Send prescriptions &rarr;</p>
+              <p className="sm:hidden text-[10px] text-sage-600 font-medium">Quick chat</p>
+            </div>
+          </a>
 
-        {/* Location */}
+          {/* Location */}
+          <a
+            href={CLINIC_INFO.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-3 sm:p-5 rounded-2xl bg-white border border-sand hover:border-sage-400 hover:shadow-sm transition-all group flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-3.5 active:scale-95 sm:active:scale-100"
+          >
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sage-100 text-sage-800 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform text-base sm:text-lg">
+              📍
+            </div>
+            <div>
+              <p className="text-[11px] sm:text-xs font-semibold text-ink sm:text-muted sm:uppercase sm:tracking-wider">
+                <span className="sm:hidden">Directions</span>
+                <span className="hidden sm:inline">Location</span>
+              </p>
+              <p className="hidden sm:block text-sm font-bold text-ink mt-0.5">Rajajinagar 2nd Block</p>
+              <p className="hidden sm:block text-[11px] text-sage-700 mt-0.5">ESI Hospital Main Rd &rarr;</p>
+              <p className="sm:hidden text-[10px] text-sage-700 font-medium">Rajajinagar</p>
+            </div>
+          </a>
+        </div>
+
+        {/* Full-width single-line Email highlight bar */}
         <a
-          href={CLINIC_INFO.googleMapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="p-3 sm:p-5 rounded-2xl bg-white border border-sand hover:border-sage-400 hover:shadow-sm transition-all group flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-1.5 sm:gap-3.5 active:scale-95 sm:active:scale-100"
+          href={`mailto:${CLINIC_INFO.email}`}
+          aria-label={`Email us at ${CLINIC_INFO.email}`}
+          className="px-3.5 py-2.5 sm:px-5 sm:py-3.5 rounded-2xl bg-white border border-sand hover:border-saffron-400 hover:shadow-sm transition-all group flex items-center justify-between gap-3 active:scale-[0.99] sm:active:scale-100"
         >
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sage-100 text-sage-800 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform text-base sm:text-lg">
-            📍
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-saffron-50 text-saffron-600 border border-saffron-200/70 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform text-sm sm:text-base">
+              ✉️
+            </div>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2 min-w-0">
+              <span className="text-[10px] sm:text-xs font-semibold text-muted uppercase tracking-wider shrink-0">
+                Email Desk
+              </span>
+              <span className="hidden sm:inline text-muted/60">·</span>
+              <span className="text-xs sm:text-sm font-bold text-ink whitespace-nowrap truncate">
+                {CLINIC_INFO.email}
+              </span>
+            </div>
           </div>
-          <div>
-            <p className="text-[11px] sm:text-xs font-semibold text-ink sm:text-muted sm:uppercase sm:tracking-wider">
-              <span className="sm:hidden">Directions</span>
-              <span className="hidden sm:inline">Location</span>
-            </p>
-            <p className="hidden sm:block text-sm font-bold text-ink mt-0.5">Rajajinagar 2nd Block</p>
-            <p className="hidden sm:block text-[11px] text-sage-700 mt-0.5">ESI Hospital Main Rd &rarr;</p>
-            <p className="sm:hidden text-[10px] text-sage-700 font-medium">Rajajinagar</p>
-          </div>
+          <span className="text-[11px] sm:text-xs font-semibold text-saffron-600 group-hover:translate-x-0.5 transition-transform shrink-0 whitespace-nowrap">
+            Send Email &rarr;
+          </span>
         </a>
       </div>
 
@@ -425,7 +452,7 @@ export default function ContactPage() {
                     📍 {CLINIC_INFO.address.landmark}
                   </p>
                 </div>
-                <div className="pt-2 border-t border-sand/60 space-y-1">
+                <div className="pt-2 border-t border-sand/60 space-y-2">
                   <p className="font-semibold text-ink">Direct Phone &amp; Email</p>
                   <div className="flex flex-wrap gap-x-3 gap-y-1">
                     <a href={`tel:${CLINIC_INFO.phoneRaw}`} className="text-sage-700 hover:text-saffron-600 font-semibold">
@@ -436,11 +463,13 @@ export default function ContactPage() {
                       {CLINIC_INFO.phoneSecondary}
                     </a>
                   </div>
-                  <p>
-                    <a href={`mailto:${CLINIC_INFO.email}`} className="text-saffron-600 hover:underline font-medium">
-                      {CLINIC_INFO.email}
-                    </a>
-                  </p>
+                  <a
+                    href={`mailto:${CLINIC_INFO.email}`}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-saffron-50 border border-saffron-200/80 text-saffron-700 hover:bg-saffron-100 font-semibold transition-colors"
+                  >
+                    <span>✉️</span>
+                    <span>{CLINIC_INFO.email}</span>
+                  </a>
                 </div>
               </div>
             </div>

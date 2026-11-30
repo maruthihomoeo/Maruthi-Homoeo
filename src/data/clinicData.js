@@ -144,6 +144,14 @@ export const BRAND_PARTNERS = [
     badge: "Therapeutic Formulations",
     logo: "/images/brands/medilife.jpg",
     desc: "Specialized homoeopathic drops, mother tinctures, syrups, and clinical combination remedies."
+  },
+  {
+    id: "fourtts",
+    name: "Fourrts",
+    origin: "India",
+    badge: "Specialty Formulations",
+    logo: "/images/brands/fourtts.jpg",
+    desc: "Trusted Indian healthcare and homoeopathic specialty drops, tablets, and clinical formulations."
   }
 ];
 
@@ -370,7 +378,7 @@ export const FAQS = [
     id: "faq-brands-potencies",
     category: "Pharmacy & Orders",
     q: "Which homoeopathic medicine brands and potencies do you stock?",
-    a: "We stock 3,000+ genuine remedies across Dr. Reckeweg (Germany R1–R89 drops), Dr. Willmar Schwabe, ADEL / Pekana, SBL Global, Bakson's, Wheezal, Allen Homoeo, Allen Healthcare, Blooume, Medilife, Medisynth, Dr. Burnett, and Adven Biotech — including dilutions (6C, 30C, 200C, 1M, LM), mother tinctures (Q), biochemics, and globules."
+    a: "We stock 3,000+ genuine remedies across Dr. Reckeweg (Germany R1–R89 drops), Dr. Willmar Schwabe, ADEL / Pekana, SBL Global, Bakson's, Wheezal, Allen Homoeo, Allen Healthcare, Blooume, Medilife, Fourtts, Medisynth, Dr. Burnett, and Adven Biotech — including dilutions (6C, 30C, 200C, 1M, LM), mother tinctures (Q), biochemics, and globules."
   },
   {
     id: "faq-wholesale-orders",
@@ -414,7 +422,7 @@ export const BOT_KEYWORD_MAP = {
   "faq-doctor-timings": ["doctor", "physician", "dr", "akshata", "consultation", "consult", "morning", "evening", "schedule", "timing", "timings", "hours", "available", "slot", "when"],
   "faq-appointment-fees": ["consultation fee", "consultation fees", "consultation charge", "consultation charges", "doctor fee", "doctor fees", "appointment", "book", "booking", "slot", "fee", "fees", "charge", "charges", "cost", "price", "pricing", "how much", "walk in", "walk-in", "walkin"],
   "faq-courier-delivery": ["home delivery", "doorstep delivery", "speed post", "india post", "delivery", "deliver", "courier", "shipping", "ship", "dispatch", "doorstep", "send", "order", "prescription"],
-  "faq-brands-potencies": ["brand", "brands", "reckeweg", "reckweg", "schwabe", "swabe", "sbl", "adel", "pekana", "bakson", "baksons", "wheezal", "allen", "ayur", "blooume", "medilife", "medisynth", "burnett", "adven", "german", "potency", "potencies", "dilution", "dilutions", "tincture", "tinctures", "drops", "r1", "r89", "globules", "biochemic", "stock", "medicine", "medicines", "remedy", "remedies"],
+  "faq-brands-potencies": ["brand", "brands", "reckeweg", "reckweg", "schwabe", "swabe", "sbl", "adel", "pekana", "bakson", "baksons", "wheezal", "allen", "ayur", "blooume", "medilife", "fourtts", "medisynth", "burnett", "adven", "german", "potency", "potencies", "dilution", "dilutions", "tincture", "tinctures", "drops", "r1", "r89", "globules", "biochemic", "stock", "medicine", "medicines", "remedy", "remedies"],
   "faq-wholesale-orders": ["wholesale", "distributor", "dealer", "dealers", "b2b", "bulk", "practitioner", "stockist", "karnataka", "supply", "reseller"],
   "faq-distributor-retail": ["retail", "wholesale", "both", "distributor"],
   "faq-pharmacy-counter": ["buy", "walk in", "walk-in", "without appointment", "counter", "over the counter", "otc", "direct"],

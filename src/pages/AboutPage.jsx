@@ -73,7 +73,7 @@ export default function AboutPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-16 sm:space-y-20 animate-in fade-in duration-300">
-      
+
       {/* ============================================================== */}
       {/* 1. HERO: Concise Introduction & Visual                         */}
       {/* ============================================================== */}
@@ -184,11 +184,10 @@ export default function AboutPage() {
                 key={step.num}
                 type="button"
                 onClick={() => setActiveStep(idx)}
-                className={`p-3 sm:p-4 rounded-xl text-left transition-all duration-300 relative cursor-pointer border ${
-                  isActive
-                    ? 'bg-white border-saffron-500 shadow-sm'
-                    : 'bg-alabaster/80 border-sand hover:bg-white text-muted'
-                }`}
+                className={`p-3 sm:p-4 rounded-xl text-left transition-all duration-300 relative cursor-pointer border ${isActive
+                  ? 'bg-white border-saffron-500 shadow-sm'
+                  : 'bg-alabaster/80 border-sand hover:bg-white text-muted'
+                  }`}
               >
                 {/* Animated progress indicator bar on active card */}
                 {isActive && (
@@ -196,9 +195,8 @@ export default function AboutPage() {
                 )}
                 <div className="flex items-center justify-between">
                   <span
-                    className={`font-mono text-xs font-bold ${
-                      isActive ? 'text-saffron-600' : 'text-muted/60'
-                    }`}
+                    className={`font-mono text-xs font-bold ${isActive ? 'text-saffron-600' : 'text-muted/60'
+                      }`}
                   >
                     {step.num}
                   </span>
@@ -207,9 +205,8 @@ export default function AboutPage() {
                   )}
                 </div>
                 <p
-                  className={`font-serif text-xs sm:text-sm font-semibold mt-1 leading-snug line-clamp-1 ${
-                    isActive ? 'text-ink' : 'text-muted'
-                  }`}
+                  className={`font-serif text-xs sm:text-sm font-semibold mt-1 leading-snug line-clamp-1 ${isActive ? 'text-ink' : 'text-muted'
+                    }`}
                 >
                   {step.title}
                 </p>
@@ -347,12 +344,12 @@ export default function AboutPage() {
               className="w-[calc(50%-0.75rem)] sm:w-[calc(33.333%-1.35rem)] lg:w-[calc(20%-1.6rem)] flex flex-col items-center text-center group transition-transform hover:-translate-y-1 duration-200"
             >
               {/* Round white circle with shadow — logo prominent inside */}
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white shadow-md border border-sand/70 flex items-center justify-center mb-3 group-hover:shadow-lg transition-shadow duration-200 shrink-0">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white shadow-md border border-sand/70 flex items-center justify-center mb-3 overflow-hidden group-hover:shadow-lg transition-shadow duration-200 shrink-0">
                 <img
                   src={brand.logo}
                   alt={`${brand.name} Logo`}
                   loading="lazy"
-                  className="max-h-12 sm:max-h-14 max-w-[60px] sm:max-w-[72px] object-contain group-hover:scale-105 transition-transform duration-300"
+                  className="max-h-14 sm:max-h-[70px] max-w-[74px] sm:max-w-[88px] w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-300"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
                   }}
