@@ -67,9 +67,7 @@ function generateRouteEntrypoints() {
           .replace(/<meta property="og:title" content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${safeTitle}" />`)
           .replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${safeTitle}" />`)
 
-        const routeDir = path.join(distDir, route.slug)
-        fs.mkdirSync(routeDir, { recursive: true })
-        fs.writeFileSync(path.join(routeDir, 'index.html'), html, 'utf8')
+        fs.writeFileSync(path.join(distDir, `${route.slug}.html`), html, 'utf8')
       }
     }
   }
