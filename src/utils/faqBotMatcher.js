@@ -109,7 +109,7 @@ export function findBotReply(rawQuery) {
       matched: true,
       topic: 'Contact Details',
       question: 'How can I contact Maruthi Homoeo Centre?',
-      answer: `You can call or WhatsApp our pharmacy & clinic desk at ${CLINIC_INFO.phone} (Mon–Sat, 10:00 AM – 8:30 PM), or email us at ${CLINIC_INFO.email}.`
+      answer: `You can call our pharmacy & clinic desk at ${CLINIC_INFO.phone} or ${CLINIC_INFO.phoneSecondary} (WhatsApp: ${CLINIC_INFO.phone}, Mon–Sat 10:00 AM – 8:30 PM), or email us at ${CLINIC_INFO.email}.`
     };
   }
 

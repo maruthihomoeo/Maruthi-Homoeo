@@ -339,12 +339,12 @@ export default function AboutPage() {
           </p>
         </div>
 
-        {/* Brand Grid: Round white circle backgrounds, logo prominent, text below */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-8 gap-x-6 sm:gap-x-8 pt-2">
+        {/* Brand Grid: Round white circle backgrounds, centered final row */}
+        <div className="flex flex-wrap justify-center gap-y-8 gap-x-6 sm:gap-x-8 pt-2">
           {BRAND_PARTNERS.map((brand) => (
             <div
               key={brand.id}
-              className="flex flex-col items-center text-center group transition-transform hover:-translate-y-1 duration-200"
+              className="w-[calc(50%-0.75rem)] sm:w-[calc(33.333%-1.35rem)] lg:w-[calc(20%-1.6rem)] flex flex-col items-center text-center group transition-transform hover:-translate-y-1 duration-200"
             >
               {/* Round white circle with shadow — logo prominent inside */}
               <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white shadow-md border border-sand/70 flex items-center justify-center mb-3 group-hover:shadow-lg transition-shadow duration-200 shrink-0">

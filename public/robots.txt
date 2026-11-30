@@ -30,4 +30,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://maruthi-homeo.maruthihomeo10.workers.dev/sitemap.xml
+Sitemap: https://maruthihomoeo.com/sitemap.xml

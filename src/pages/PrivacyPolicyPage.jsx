@@ -123,11 +123,15 @@ export default function PrivacyPolicyPage() {
               <a href="tel:+919740009664" className="text-sage-800 font-semibold hover:underline">
                 +91 97400 09664
               </a>
+              {' / '}
+              <a href="tel:+918861951616" className="text-sage-800 font-semibold hover:underline">
+                +91 88619 51616
+              </a>
             </p>
             <p>
               Email:{' '}
-              <a href="mailto:care@maruthihomoeo.com" className="text-sage-800 font-semibold hover:underline">
-                care@maruthihomoeo.com
+              <a href="mailto:maruthihomoeo@gmail.com" className="text-sage-800 font-semibold hover:underline">
+                maruthihomoeo@gmail.com
               </a>
             </p>
           </div>

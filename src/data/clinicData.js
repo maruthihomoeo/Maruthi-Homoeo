@@ -11,9 +11,11 @@ export const CLINIC_INFO = {
   subtagline: "Authorized wholesale distributor, retail pharmacy dispensary, and classical homoeopathic clinic on ESI Hospital Main Road, Rajajinagar, Bengaluru.",
   phone: "+91 97400 09664",
   phoneRaw: "+919740009664",
+  phoneSecondary: "+91 88619 51616",
+  phoneSecondaryRaw: "+918861951616",
   whatsappNumber: "919740009664",
   whatsappUrl: "https://wa.me/919740009664",
-  email: "care@maruthihomoeo.com",
+  email: "maruthihomoeo@gmail.com",
   googlePlaceId: "0x819c427457514433",
   googleMapsUrl: "https://www.google.com/maps/place/Maruthi+Homoeo+Centre+Pharmacy+-+Clinic+%7C+Online+Homoeo+medicines+-+Rajaji+Nagar/@12.990019,77.5556717,17z/data=!4m6!3m5!1s0x3bae3d8c9b5967ab:0x819c427457514433!8m2!3d12.990019!4d77.5556717!16s%2Fg%2F1ptx_nc3t",
   googleMapsCidUrl: "https://maps.google.com/?cid=9339352723700073523",
@@ -118,6 +120,30 @@ export const BRAND_PARTNERS = [
     badge: "Pure Botanicals",
     logo: "/images/brands/Adven.webp",
     desc: "Pure tinctures, bio-chemic tablets, cosmetic homoeocare, and pediatric drops crafted with care."
+  },
+  {
+    id: "allen-healthcare",
+    name: "Allen Healthcare (Allen Ayur)",
+    origin: "India",
+    badge: "Herbal & Homoeo",
+    logo: "/images/brands/allen-healthcare.jpg",
+    desc: "Trusted range of homoeopathic, ayurvedic, and herbal therapeutic formulations and tonics."
+  },
+  {
+    id: "blooume",
+    name: "Blooume Holistic Remedies",
+    origin: "Switzerland & India",
+    badge: "Holistic Drops",
+    logo: "/images/brands/blooume.jpg",
+    desc: "Bioforce Swiss-formulated homoeopathic drops and targeted holistic wellness remedies."
+  },
+  {
+    id: "medilife",
+    name: "Medilife",
+    origin: "India",
+    badge: "Therapeutic Formulations",
+    logo: "/images/brands/medilife.jpg",
+    desc: "Specialized homoeopathic drops, mother tinctures, syrups, and clinical combination remedies."
   }
 ];
 
@@ -344,7 +370,7 @@ export const FAQS = [
     id: "faq-brands-potencies",
     category: "Pharmacy & Orders",
     q: "Which homoeopathic medicine brands and potencies do you stock?",
-    a: "We stock 3,000+ genuine remedies across Dr. Reckeweg (Germany R1–R89 drops), Dr. Willmar Schwabe, ADEL / Pekana, SBL Global, Bakson's, Wheezal, Allen Homoeo, Medisynth, Dr. Burnett, and Adven Biotech — including dilutions (6C, 30C, 200C, 1M, LM), mother tinctures (Q), biochemics, and globules."
+    a: "We stock 3,000+ genuine remedies across Dr. Reckeweg (Germany R1–R89 drops), Dr. Willmar Schwabe, ADEL / Pekana, SBL Global, Bakson's, Wheezal, Allen Homoeo, Allen Healthcare, Blooume, Medilife, Medisynth, Dr. Burnett, and Adven Biotech — including dilutions (6C, 30C, 200C, 1M, LM), mother tinctures (Q), biochemics, and globules."
   },
   {
     id: "faq-wholesale-orders",
@@ -388,7 +414,7 @@ export const BOT_KEYWORD_MAP = {
   "faq-doctor-timings": ["doctor", "physician", "dr", "akshata", "consultation", "consult", "morning", "evening", "schedule", "timing", "timings", "hours", "available", "slot", "when"],
   "faq-appointment-fees": ["consultation fee", "consultation fees", "consultation charge", "consultation charges", "doctor fee", "doctor fees", "appointment", "book", "booking", "slot", "fee", "fees", "charge", "charges", "cost", "price", "pricing", "how much", "walk in", "walk-in", "walkin"],
   "faq-courier-delivery": ["home delivery", "doorstep delivery", "speed post", "india post", "delivery", "deliver", "courier", "shipping", "ship", "dispatch", "doorstep", "send", "order", "prescription"],
-  "faq-brands-potencies": ["brand", "brands", "reckeweg", "reckweg", "schwabe", "swabe", "sbl", "adel", "pekana", "bakson", "baksons", "wheezal", "allen", "medisynth", "burnett", "adven", "german", "potency", "potencies", "dilution", "dilutions", "tincture", "tinctures", "drops", "r1", "r89", "globules", "biochemic", "stock", "medicine", "medicines", "remedy", "remedies"],
+  "faq-brands-potencies": ["brand", "brands", "reckeweg", "reckweg", "schwabe", "swabe", "sbl", "adel", "pekana", "bakson", "baksons", "wheezal", "allen", "ayur", "blooume", "medilife", "medisynth", "burnett", "adven", "german", "potency", "potencies", "dilution", "dilutions", "tincture", "tinctures", "drops", "r1", "r89", "globules", "biochemic", "stock", "medicine", "medicines", "remedy", "remedies"],
   "faq-wholesale-orders": ["wholesale", "distributor", "dealer", "dealers", "b2b", "bulk", "practitioner", "stockist", "karnataka", "supply", "reseller"],
   "faq-distributor-retail": ["retail", "wholesale", "both", "distributor"],
   "faq-pharmacy-counter": ["buy", "walk in", "walk-in", "without appointment", "counter", "over the counter", "otc", "direct"],

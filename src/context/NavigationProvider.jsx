@@ -3,7 +3,7 @@ import { NavigationContext } from './navigation-context';
 
 const PAGE_SEO = {
   home: {
-    title: 'Maruthi Homoeo | Best Homoeopathic Pharmacy & Clinic in Rajajinagar, Bengaluru',
+    title: 'Maruthi Homoeo | Pharmacy & Clinic in Rajajinagar, Bengaluru',
     description: 'Maruthi Homoeo Centre Pharmacy & Clinic in Rajajinagar, Bengaluru (560010). Authorized wholesale distributor & retail dispensary for Dr. Reckeweg, Schwabe, SBL, ADEL & Bakson\'s with 1-on-1 doctor consultations.'
   },
   about: {

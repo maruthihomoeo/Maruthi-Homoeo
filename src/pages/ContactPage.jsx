@@ -121,7 +121,7 @@ export default function ContactPage() {
               <span className="hidden sm:inline">Call Pharmacy Desk</span>
             </p>
             <p className="text-[10px] sm:text-sm font-bold text-sage-800 sm:text-ink mt-0.5 leading-tight">{CLINIC_INFO.phone}</p>
-            <p className="hidden sm:block text-[11px] text-sage-700 font-medium mt-0.5">Tap to call · Mon–Sat &rarr;</p>
+            <p className="hidden sm:block text-[11px] text-muted font-medium mt-0.5">Alt: {CLINIC_INFO.phoneSecondary}</p>
           </div>
         </a>
 
@@ -416,13 +416,32 @@ export default function ContactPage() {
                 <p className="text-[11px] text-muted">Walk-ins and prior phone enquiries welcomed.</p>
               </div>
 
-              {/* Address */}
-              <div className="pt-2 border-t border-sand space-y-1 text-xs">
-                <p className="font-semibold text-ink">Store Address</p>
-                <p className="text-muted leading-relaxed">{CLINIC_INFO.address.fullAddress}</p>
-                <p className="text-[11px] text-sage-700 font-medium mt-1">
-                  📍 {CLINIC_INFO.address.landmark}
-                </p>
+              {/* Address & Direct Contact */}
+              <div className="pt-2 border-t border-sand space-y-2 text-xs">
+                <div>
+                  <p className="font-semibold text-ink">Store Address</p>
+                  <p className="text-muted leading-relaxed">{CLINIC_INFO.address.fullAddress}</p>
+                  <p className="text-[11px] text-sage-700 font-medium mt-1">
+                    📍 {CLINIC_INFO.address.landmark}
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-sand/60 space-y-1">
+                  <p className="font-semibold text-ink">Direct Phone &amp; Email</p>
+                  <div className="flex flex-wrap gap-x-3 gap-y-1">
+                    <a href={`tel:${CLINIC_INFO.phoneRaw}`} className="text-sage-700 hover:text-saffron-600 font-semibold">
+                      {CLINIC_INFO.phone}
+                    </a>
+                    <span className="text-muted">/</span>
+                    <a href={`tel:${CLINIC_INFO.phoneSecondaryRaw}`} className="text-sage-700 hover:text-saffron-600 font-semibold">
+                      {CLINIC_INFO.phoneSecondary}
+                    </a>
+                  </div>
+                  <p>
+                    <a href={`mailto:${CLINIC_INFO.email}`} className="text-saffron-600 hover:underline font-medium">
+                      {CLINIC_INFO.email}
+                    </a>
+                  </p>
+                </div>
               </div>
             </div>
           </div>
