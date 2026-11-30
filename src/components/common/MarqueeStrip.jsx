@@ -16,7 +16,7 @@ export default function MarqueeStrip() {
               <span className="text-xs sm:text-sm font-semibold tracking-wide text-white drop-shadow-xs">
                 {badge}
               </span>
-              <span className="text-sage-300/70 text-xs">●</span>
+              <span className="text-sage-200 text-xs">●</span>
             </div>
           ))}
         </div>
@@ -29,7 +29,7 @@ export default function MarqueeStrip() {
               <span className="text-xs sm:text-sm font-semibold tracking-wide text-white drop-shadow-xs">
                 {badge}
               </span>
-              <span className="text-sage-300/70 text-xs">●</span>
+              <span className="text-sage-200 text-xs">●</span>
             </div>
           ))}
         </div>

@@ -118,7 +118,7 @@ export default function TreatmentCardsCarousel({
             type="button"
             onClick={goPrev}
             aria-label="Previous treatment"
-            className="hidden md:flex absolute left-1 lg:left-4 z-40 w-12 h-12 rounded-full bg-white/95 hover:bg-saffron-500 text-ink hover:text-white border border-sand hover:border-saffron-500 shadow-lg backdrop-blur items-center justify-center transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95"
+            className="hidden md:flex absolute left-1 lg:left-4 z-40 btn-icon backdrop-blur"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -165,14 +165,15 @@ export default function TreatmentCardsCarousel({
                 <article
                   key={t.id}
                   onClick={!isCenter && isInteractive ? () => setActiveIndex(idx) : undefined}
+                  aria-label={!isCenter && isInteractive ? `Focus ${t.title}` : undefined}
                   style={{
                     zIndex,
                     opacity,
                     transform: `translate3d(${translateX}px, 0px, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`
                   }}
                   className={`absolute inset-0 rounded-3xl bg-white border overflow-hidden flex flex-col justify-between ${isCenter
-                      ? 'border-saffron-400 shadow-2xl'
-                      : 'border-sand shadow-lg brightness-[0.96] hover:brightness-100'
+                    ? 'border-saffron-400 shadow-2xl'
+                    : 'border-sand shadow-lg brightness-[0.96] hover:brightness-100'
                     } ${isInteractive ? 'pointer-events-auto' : 'pointer-events-none'} ${!isCenter && isInteractive ? 'cursor-pointer' : ''
                     } ${isDragging
                       ? 'transition-none'
@@ -195,15 +196,15 @@ export default function TreatmentCardsCarousel({
 
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                       <span
-                        className={`inline-block text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-full backdrop-blur shadow-xs border ${isOrangeAccent
-                            ? 'bg-saffron-50/95 text-saffron-700 border-saffron-200'
-                            : 'bg-sage-50/95 text-sage-800 border-sage-200'
+                        className={`inline-block text-xs font-semibold px-2.5 py-1 rounded-full backdrop-blur shadow-xs border ${isOrangeAccent
+                          ? 'bg-saffron-50/95 text-saffron-600 border-saffron-200'
+                          : 'bg-sage-50/95 text-sage-700 border-sage-200'
                           }`}
                       >
                         {t.category}
                       </span>
                       {isCenter && (
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-ink/65 text-white backdrop-blur">
+                        <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-ink/65 text-white backdrop-blur">
                           {String(idx + 1).padStart(2, '0')}/{String(total).padStart(2, '0')}
                         </span>
                       )}
@@ -211,20 +212,20 @@ export default function TreatmentCardsCarousel({
                   </div>
 
                   {/* Card Body */}
-                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-2.5 min-w-0">
-                    <div className="space-y-1.5">
-                      <h3 className="font-serif text-base sm:text-lg font-semibold text-ink leading-snug line-clamp-2">
+                  <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between min-w-0">
+                    <div className="flex-1 flex flex-col">
+                      <h3 className="font-serif text-base sm:text-lg font-semibold text-ink leading-snug line-clamp-2 min-h-[2.75rem] sm:min-h-[3.15rem]">
                         {t.title}
                       </h3>
-                      <p className="text-xs text-muted leading-relaxed line-clamp-3">
+                      <p className="text-xs text-muted leading-relaxed line-clamp-3 mt-1.5">
                         {t.summary}
                       </p>
 
-                      <div className="flex flex-wrap gap-1 pt-0.5">
+                      <div className="flex flex-wrap gap-1 mt-auto pt-2.5">
                         {t.tags.slice(0, 3).map((tag, tagIdx) => (
                           <span
                             key={tagIdx}
-                            className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-alabaster border border-sand text-muted"
+                            className="text-xs font-medium px-2 py-0.5 rounded-xl bg-alabaster border border-sand text-muted"
                           >
                             #{tag}
                           </span>
@@ -232,20 +233,19 @@ export default function TreatmentCardsCarousel({
                       </div>
                     </div>
 
-                    <div className="pt-2.5 border-t border-sand/60">
+                    <div className="pt-2.5 mt-2.5 border-t border-sand/60">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          if (isCenter) onSelectItem?.(t);
-                          else setActiveIndex(idx);
+                          onSelectItem?.(t);
                         }}
-                        className={`w-full py-2 px-3.5 rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-1.5 group/btn active:scale-95 ${isOrangeAccent
-                            ? 'bg-saffron-500 hover:bg-saffron-600 text-white shadow-xs'
-                            : 'bg-sage-700 hover:bg-sage-800 text-white shadow-xs'
+                        className={`w-full group/btn active:scale-95 ${isCenter
+                          ? 'btn-primary'
+                          : 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-saffron-50 text-saffron-600 border border-saffron-300 text-sm font-semibold shadow-xs transition-colors cursor-pointer'
                           }`}
                       >
-                        <span>{isCenter ? ctaLabel : 'Focus Card'}</span>
+                        <span>{ctaLabel}</span>
                         <span className="group-hover/btn:translate-x-1 transition-transform">&rarr;</span>
                       </button>
                     </div>
@@ -262,7 +262,7 @@ export default function TreatmentCardsCarousel({
             type="button"
             onClick={goNext}
             aria-label="Next treatment"
-            className="hidden md:flex absolute right-1 lg:right-4 z-40 w-12 h-12 rounded-full bg-white/95 hover:bg-saffron-500 text-ink hover:text-white border border-sand hover:border-saffron-500 shadow-lg backdrop-blur items-center justify-center transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95"
+            className="hidden md:flex absolute right-1 lg:right-4 z-40 btn-icon backdrop-blur"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.4" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -271,7 +271,7 @@ export default function TreatmentCardsCarousel({
         )}
       </div>
 
-      {/* Bottom Controls: Mobile Swipe Controls + Clickable Dots */}
+      {/* Bottom Controls: Mobile Swipe Controls + Progress Indicator */}
       {total > 1 && (
         <div className="flex flex-col items-center gap-3">
           {/* Mobile Prev/Next Buttons */}
@@ -280,7 +280,7 @@ export default function TreatmentCardsCarousel({
               type="button"
               onClick={goPrev}
               aria-label="Previous treatment"
-              className="w-9 h-9 rounded-full bg-white border border-sand text-ink active:bg-saffron-500 active:text-white shadow-xs flex items-center justify-center transition-colors cursor-pointer"
+              className="btn-icon"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -290,7 +290,7 @@ export default function TreatmentCardsCarousel({
               type="button"
               onClick={goNext}
               aria-label="Next treatment"
-              className="w-9 h-9 rounded-full bg-white border border-sand text-ink active:bg-saffron-500 active:text-white shadow-xs flex items-center justify-center transition-colors cursor-pointer"
+              className="btn-icon"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -298,23 +298,15 @@ export default function TreatmentCardsCarousel({
             </button>
           </div>
 
-          {/* Clickable Dots */}
-          <div className="flex flex-wrap items-center justify-center gap-1.5 px-4">
-            {items.map((item, idx) => {
-              const isCurrent = idx === safeIndex;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={`View ${item.title}`}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${isCurrent
-                      ? 'w-7 bg-saffron-500'
-                      : 'w-2 bg-sand hover:bg-sage-400'
-                    }`}
-                />
-              );
-            })}
+          {/* Progress Indicator */}
+          <div className="flex items-center gap-3 text-xs font-semibold text-muted" aria-live="polite">
+            <span>{safeIndex + 1} / {total}</span>
+            <div className="w-28 h-1.5 rounded-full bg-sand overflow-hidden" aria-hidden="true">
+              <div
+                className="h-full bg-saffron-500 rounded-full transition-all duration-300"
+                style={{ width: `${((safeIndex + 1) / total) * 100}%` }}
+              />
+            </div>
           </div>
         </div>
       )}

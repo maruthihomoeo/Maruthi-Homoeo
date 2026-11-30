@@ -50,28 +50,23 @@
   border-bottom: 2px solid #ea580c;
 }
 
-/* ── Primary CTA button helper class ── */
-.btn-primary {
-  background-color: #ea580c;
-  color: #fff;
-  border-radius: 0.5rem;
-  font-weight: 600;
-  transition: background-color 0.15s;
-}
-.btn-primary:hover {
-  background-color: #c2410c;
-}
+/* ── Shared Button Design System (Issues #1 & #5: consistent styles & radii) ── */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer;
+  }
 
-/* ── Secondary (green) button helper class ── */
-.btn-green {
-  background-color: #207d51;
-  color: #fff;
-  border-radius: 0.5rem;
-  font-weight: 600;
-  transition: background-color 0.15s;
-}
-.btn-green:hover {
-  background-color: #134D32;
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-sage-50 text-sage-700 border border-sand text-sm font-semibold shadow-xs transition-colors cursor-pointer;
+  }
+
+  .btn-icon {
+    @apply w-10 h-10 rounded-full bg-white hover:bg-saffron-500 text-ink hover:text-white border border-sand hover:border-saffron-500 shadow-sm flex items-center justify-center transition-colors cursor-pointer active:scale-95;
+  }
 }
 
 /* ── Section accent line (use on headings) ── */

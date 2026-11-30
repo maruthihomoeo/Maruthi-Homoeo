@@ -82,7 +82,7 @@ const GOOGLE_REVIEWS = [
     avatarBg: 'bg-cyan-700',
     initial: 'K',
     text: 'Reliable stores for any homoeo medicine.',
-    ownerResponse: 'THANK U SO MUCH SIR'
+    ownerResponse: 'Thank you so much, sir.'
   },
   {
     id: 'rev-9',
@@ -123,7 +123,7 @@ const GOOGLE_REVIEWS = [
     avatarBg: 'bg-purple-600',
     initial: 'R',
     text: 'Homoeopathic medicines and clinic',
-    ownerResponse: 'PLEASE CONTACT ME 9740009664'
+    ownerResponse: 'Please contact me at 9740009664.'
   }
 ];
 
@@ -252,7 +252,7 @@ export default function GoogleReviewsWidget() {
               href={writeReviewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+              className="btn-primary whitespace-nowrap"
             >
               <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -263,7 +263,7 @@ export default function GoogleReviewsWidget() {
               href={allReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-sage-50 text-ink border border-sand text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
+              className="btn-outline whitespace-nowrap"
             >
               Google Maps &rarr;
             </a>
@@ -274,7 +274,7 @@ export default function GoogleReviewsWidget() {
                 type="button"
                 onClick={() => handleScrollStep(-1)}
                 aria-label="Previous reviews"
-                className="w-9 h-9 rounded-xl border border-sand bg-white hover:bg-saffron-50 hover:border-saffron-300 text-ink flex items-center justify-center cursor-pointer transition-colors active:scale-95"
+                className="btn-icon"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -284,7 +284,7 @@ export default function GoogleReviewsWidget() {
                 type="button"
                 onClick={() => handleScrollStep(1)}
                 aria-label="Next reviews"
-                className="w-9 h-9 rounded-xl border border-sand bg-white hover:bg-saffron-50 hover:border-saffron-300 text-ink flex items-center justify-center cursor-pointer transition-colors active:scale-95"
+                className="btn-icon"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -302,18 +302,14 @@ export default function GoogleReviewsWidget() {
         onMouseLeave={() => setIsHoverPaused(false)}
         onTouchStart={() => pauseTemporarily(3000)}
       >
-        {/* Soft edge blur masks */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-10 sm:w-24 bg-gradient-to-r from-[#F4F5F4] to-transparent z-10" />
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 sm:w-24 bg-gradient-to-l from-[#F4F5F4] to-transparent z-10" />
-
         <div
           ref={scrollContainerRef}
-          className="no-scrollbar flex gap-5 overflow-x-auto px-4 sm:px-6"
+          className="no-scrollbar flex gap-6 sm:gap-8 overflow-x-auto px-6 sm:px-8"
         >
           {loopReviews.map((r, index) => (
             <div
               key={`${r.id}-${index}`}
-              className="w-[320px] sm:w-[360px] shrink-0 p-5 rounded-2xl bg-white border border-sand hover:border-sage-300 transition-all shadow-sm flex flex-col justify-between space-y-4 hover:shadow-md select-none"
+              className="w-[320px] sm:w-[360px] shrink-0 p-5 sm:p-6 pb-6 rounded-2xl bg-white border border-sand hover:border-sage-300 transition-all shadow-sm flex flex-col justify-between space-y-4 hover:shadow-md select-none"
             >
               <div className="space-y-3">
                 {/* Author row */}
@@ -323,8 +319,8 @@ export default function GoogleReviewsWidget() {
                       {r.initial}
                     </div>
                     <div>
-                      <p className="font-semibold text-xs text-ink leading-tight">{r.author}</p>
-                      <p className="text-[10px] text-muted mt-0.5">{r.badge ? `${r.badge} · ` : ''}{r.date}</p>
+                      <p className="font-semibold text-sm text-ink leading-tight">{r.author}</p>
+                      <p className="text-xs text-muted mt-0.5">{r.badge ? `${r.badge} · ` : ''}{r.date}</p>
                     </div>
                   </div>
                   {/* Google "G" Badge */}
@@ -352,20 +348,20 @@ export default function GoogleReviewsWidget() {
                       </svg>
                     ))}
                   </div>
-                  <span className="text-[11px] font-semibold text-ink/80 ml-1">
+                  <span className="text-xs font-semibold text-ink ml-1">
                     {r.rating}.0
                   </span>
                 </div>
 
                 {/* Exact Review Text */}
-                <p className="text-xs text-ink/90 leading-relaxed italic whitespace-pre-line line-clamp-5">
+                <p className="text-xs text-ink leading-relaxed italic whitespace-pre-line">
                   &ldquo;{r.text}&rdquo;
                 </p>
 
                 {/* Owner response if available */}
                 {r.ownerResponse && (
-                  <div className="p-2.5 rounded-xl bg-sage-50 border border-sand/70 text-[11px] text-sage-900 space-y-0.5">
-                    <span className="font-semibold text-sage-800 text-[10px] uppercase tracking-wider block">
+                  <div className="p-2.5 rounded-xl bg-sage-50 border border-sand/70 text-xs text-ink space-y-0.5">
+                    <span className="font-semibold text-sage-700 text-xs uppercase tracking-wider block">
                       Response from the owner
                     </span>
                     <p className="italic text-muted">&ldquo;{r.ownerResponse}&rdquo;</p>
@@ -374,8 +370,8 @@ export default function GoogleReviewsWidget() {
               </div>
 
               {/* Bottom Footer on Card */}
-              <div className="pt-2.5 border-t border-sand/70 flex items-center justify-between text-[11px] text-muted">
-                <span className="flex items-center gap-1 text-sage-600 font-semibold">
+              <div className="pt-3.5 mt-4 border-t border-sand/70 flex items-center justify-between text-xs text-muted">
+                <span className="flex items-center gap-1 text-sage-700 font-semibold">
                   <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigation } from '../../context';
+import { useNavigation, getPageHref } from '../../context';
 import BrandLogo from '../common/BrandLogo';
 
 export default function Header() {
@@ -89,30 +89,37 @@ export default function Header() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Brand Logo */}
-        <button
-          type="button"
-          onClick={() => handleNavClick('home')}
+        <a
+          href={getPageHref('home')}
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavClick('home');
+          }}
           aria-label="Maruthi Homoeo Home"
           className="flex items-center gap-3 group text-left cursor-pointer focus:outline-none transition-transform hover:scale-[1.01]"
         >
           <BrandLogo variant="dark" size="md" />
-        </button>
+        </a>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-muted" aria-label="Primary Navigation">
           {navLinks.map((link) => {
             const isActive = activePage === link.id;
             return (
-              <button
+              <a
                 key={link.id}
-                type="button"
-                onClick={() => handleNavClick(link.id)}
+                href={getPageHref(link.id)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(link.id);
+                }}
+                aria-current={isActive ? 'page' : undefined}
                 className={`nav-link py-1 hover:text-saffron-600 transition-colors cursor-pointer ${
                   isActive ? 'active text-sage-700 font-semibold border-b-2 border-saffron-500' : ''
                 }`}
               >
                 {link.label}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -122,7 +129,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => handleNavClick('contact')}
-            className="hidden sm:inline-flex items-center gap-1.5 bg-saffron-500 hover:bg-saffron-600 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-sm transition-colors cursor-pointer"
+            className="hidden sm:inline-flex btn-primary"
           >
             Enquire / Order Medicines
           </button>
@@ -159,25 +166,29 @@ export default function Header() {
           {navLinks.map((link) => {
             const isActive = activePage === link.id;
             return (
-              <button
+              <a
                 key={link.id}
-                type="button"
-                onClick={() => handleNavClick(link.id)}
-                className={`mobile-nav-link w-full text-left block px-3 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors ${
+                href={getPageHref(link.id)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick(link.id);
+                }}
+                aria-current={isActive ? 'page' : undefined}
+                className={`mobile-nav-link w-full text-left block px-3 py-2 rounded-xl text-sm font-medium cursor-pointer transition-colors ${
                   isActive
                     ? 'bg-saffron-50 text-saffron-600 border-l-4 border-saffron-500 font-semibold'
                     : 'text-ink hover:bg-sage-50'
                 }`}
               >
                 {link.label}
-              </button>
+              </a>
             );
           })}
           <div className="pt-2">
             <button
               type="button"
               onClick={() => handleNavClick('contact')}
-              className="w-full text-center bg-saffron-500 hover:bg-saffron-600 text-white text-sm font-medium px-4 py-2.5 rounded-lg shadow-sm transition-colors cursor-pointer"
+              className="w-full btn-primary"
             >
               Enquire / Order Medicines
             </button>

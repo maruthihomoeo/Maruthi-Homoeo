@@ -144,7 +144,7 @@ export default function WhatsAppWidget({ isOpen, setIsOpen }) {
   const showQuickQuestions = messages.length === 1 && !isTyping;
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
       {/* WhatsApp-Style Chat Assistant Card */}
       {isOpen && (
         <div className="w-[340px] sm:w-[375px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-sand overflow-hidden transition-all animate-in fade-in slide-in-from-bottom-2 flex flex-col">
@@ -160,7 +160,7 @@ export default function WhatsAppWidget({ isOpen, setIsOpen }) {
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-semibold leading-tight truncate text-white">{CLINIC_INFO.shortName}</p>
-                <p className="text-[11px] text-sage-100 leading-tight mt-0.5">
+                <p className="text-xs text-sage-200 leading-tight mt-0.5">
                   {isTyping ? 'typing...' : `online · ${CLINIC_INFO.phone}`}
                 </p>
               </div>
@@ -172,7 +172,7 @@ export default function WhatsAppWidget({ isOpen, setIsOpen }) {
                   onClick={handleResetChat}
                   title="Reset chat"
                   aria-label="Reset chat"
-                  className="text-sage-100 hover:text-white text-[11px] px-2 py-1 rounded-md hover:bg-white/10 transition-colors cursor-pointer"
+                  className="text-sage-200 hover:text-white text-xs px-2 py-1 rounded-xl hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   Clear
                 </button>
@@ -198,7 +198,7 @@ export default function WhatsAppWidget({ isOpen, setIsOpen }) {
                   <div key={msg.id} className="flex justify-end">
                     <div className="max-w-[82%] bg-sage-600 text-white rounded-xl rounded-tr-none px-3 py-2 text-xs leading-relaxed shadow-xs">
                       <p className="whitespace-pre-wrap break-words">{msg.text}</p>
-                      <div className="flex items-center justify-end gap-1 mt-1 text-[10px] text-sage-100">
+                      <div className="flex items-center justify-end gap-1 mt-1 text-xs text-sage-200">
                         <span>{msg.time}</span>
                         <span className="text-white font-bold tracking-tighter">✓✓</span>
                       </div>
@@ -217,20 +217,20 @@ export default function WhatsAppWidget({ isOpen, setIsOpen }) {
                         href={buildWhatsAppUrl(msg.userQuery)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-lg bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold shadow-xs transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 w-full px-3 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold shadow-xs transition-colors"
                       >
                         <span>Chat Online on WhatsApp</span>
                         <span>&rarr;</span>
                       </a>
                     )}
 
-                    <div className="flex items-center justify-between gap-2 text-[10px] text-muted">
+                    <div className="flex items-center justify-between gap-2 text-xs text-muted">
                       {!msg.isWelcome && !msg.isFallback ? (
                         <a
                           href={buildWhatsAppUrl(msg.userQuery)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-sage-600 hover:underline font-medium"
+                          className="text-sage-700 hover:underline font-medium"
                         >
                           Chat on WhatsApp &rarr;
                         </a>
@@ -275,7 +275,7 @@ export default function WhatsAppWidget({ isOpen, setIsOpen }) {
                     key={idx}
                     type="button"
                     onClick={() => submitQuestion(item.query)}
-                    className="text-[11px] px-2.5 py-1 rounded-full bg-white hover:bg-sage-600 hover:text-white border border-sand text-ink shadow-2xs cursor-pointer transition-colors"
+                    className="text-xs px-2.5 py-1 rounded-full bg-white hover:bg-sage-600 hover:text-white border border-sand text-ink shadow-2xs cursor-pointer transition-colors"
                   >
                     {item.label}
                   </button>
@@ -307,13 +307,13 @@ export default function WhatsAppWidget({ isOpen, setIsOpen }) {
                 </svg>
               </button>
             </div>
-            <div className="flex items-center justify-between text-[10px] text-muted px-1.5">
+            <div className="flex items-center justify-between text-xs text-muted px-1.5">
               <span>{CLINIC_INFO.phone}</span>
               <a
                 href={buildWhatsAppUrl(lastUserQuestion)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-sage-600 hover:underline"
+                className="font-semibold text-sage-700 hover:underline"
               >
                 Chat Online on WhatsApp &rarr;
               </a>
@@ -329,15 +329,17 @@ export default function WhatsAppWidget({ isOpen, setIsOpen }) {
             setIsOpen(true);
             setShowNudge(false);
           }}
-          className="max-w-[260px] sm:max-w-[280px] bg-white text-ink p-3 rounded-2xl rounded-br-none shadow-xl border border-sand cursor-pointer transition-all hover:scale-102 flex items-start gap-2.5 animate-in fade-in slide-in-from-bottom-2 relative group"
+          className="max-w-[260px] sm:max-w-[280px] bg-white text-ink p-3 rounded-2xl rounded-br-none shadow-xl border border-sand cursor-pointer transition-all hover:scale-102 flex items-start justify-between gap-2 animate-in fade-in slide-in-from-bottom-2 group"
         >
-          <span className="w-2 h-2 rounded-full bg-sage-600 mt-1.5 shrink-0 animate-pulse" />
-          <div className="flex-1 pr-3">
-            <p className="text-xs font-semibold text-ink leading-snug">{NUDGE_MESSAGES[nudgeIndex]}</p>
-            <p className="text-[10px] text-sage-600 font-medium mt-1 flex items-center gap-1">
-              <span>Click to chat</span>
-              <span>&rarr;</span>
-            </p>
+          <div className="flex items-start gap-2.5 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-sage-600 mt-1.5 shrink-0 animate-pulse" />
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-ink leading-snug">{NUDGE_MESSAGES[nudgeIndex]}</p>
+              <p className="text-xs text-sage-700 font-medium mt-1 flex items-center gap-1">
+                <span>Click to chat</span>
+                <span>&rarr;</span>
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -345,8 +347,8 @@ export default function WhatsAppWidget({ isOpen, setIsOpen }) {
               e.stopPropagation();
               setShowNudge(false);
             }}
-            className="text-muted/60 hover:text-ink text-xs p-0.5 absolute top-2 right-2 leading-none"
-            aria-label="Dismiss notification"
+            className="w-6 h-6 rounded-full bg-alabaster hover:bg-sand text-ink text-xs flex items-center justify-center shrink-0 leading-none transition-colors cursor-pointer"
+            aria-label="Close WhatsApp quick tip"
           >
             ✕
           </button>
@@ -358,7 +360,7 @@ export default function WhatsAppWidget({ isOpen, setIsOpen }) {
         type="button"
         onClick={handleToggle}
         aria-label="Open WhatsApp Chat"
-        className="w-14 h-14 rounded-full bg-sage-600 hover:bg-sage-700 text-white border border-white/25 shadow-xl flex items-center justify-center transition-transform hover:scale-105 cursor-pointer focus:outline-none"
+        className="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE57] text-white border border-white/25 shadow-xl flex items-center justify-center transition-transform hover:scale-105 cursor-pointer focus:outline-none"
       >
         <svg className="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12.031 2c-5.51 0-9.99 4.478-9.99 9.99 0 1.761.459 3.48 1.332 5l-1.413 5.161 5.289-1.387a9.96 9.96 0 004.782 1.216h.004c5.509 0 9.99-4.479 9.99-9.99 0-2.668-1.039-5.177-2.925-7.064A9.923 9.923 0 0012.031 2zm0 18.283h-.004a8.27 8.27 0 01-4.218-1.157l-.303-.18-3.136.822.836-3.056-.197-.314a8.272 8.272 0 01-1.272-4.408c0-4.57 3.719-8.289 8.294-8.289 2.215 0 4.298.863 5.864 2.43 1.566 1.568 2.428 3.652 2.428 5.867 0 4.571-3.719 8.285-8.29 8.285zm4.544-6.208c-.249-.125-1.472-.727-1.7-.81-.229-.083-.395-.125-.561.125-.166.249-.643.81-.788.976-.145.166-.291.187-.539.062s-1.05-.387-2.001-1.234c-.74-.66-1.24-1.475-1.385-1.724-.145-.249-.015-.384.109-.508.112-.112.249-.291.374-.436.124-.145.166-.249.249-.415.083-.166.042-.312-.021-.436s-.561-1.35-.769-1.849c-.202-.486-.407-.42-.561-.428-.145-.008-.312-.01-.478-.01s-.436.062-.664.312c-.229.249-.872.852-.872 2.078 0 1.226.893 2.41 1.018 2.576.125.166 1.757 2.684 4.257 3.764.595.257 1.06.41 1.423.525.599.19 1.144.163 1.575.099.481-.072 1.472-.602 1.68-1.184.208-.582.208-1.08.145-1.184-.062-.104-.228-.166-.477-.291z" />
