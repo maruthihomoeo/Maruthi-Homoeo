@@ -130,8 +130,8 @@ export default function PrivacyPolicyPage() {
             </p>
             <p>
               Email:{' '}
-              <a href="mailto:maruthihomoeo@gmail.com" className="text-sage-800 font-semibold hover:underline">
-                maruthihomoeo@gmail.com
+              <a href="mailto:reddy@maruthihomoeo.com" className="text-sage-800 font-semibold hover:underline">
+                reddy@maruthihomoeo.com
               </a>
             </p>
           </div>

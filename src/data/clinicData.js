@@ -15,7 +15,7 @@ export const CLINIC_INFO = {
   phoneSecondaryRaw: "+918861951616",
   whatsappNumber: "919740009664",
   whatsappUrl: "https://wa.me/919740009664",
-  email: "maruthihomoeo@gmail.com",
+  email: "reddy@maruthihomoeo.com",
   googlePlaceId: "0x819c427457514433",
   googleMapsUrl: "https://www.google.com/maps/place/Maruthi+Homoeo+Centre+Pharmacy+-+Clinic+%7C+Online+Homoeo+medicines+-+Rajaji+Nagar/@12.990019,77.5556717,17z/data=!4m6!3m5!1s0x3bae3d8c9b5967ab:0x819c427457514433!8m2!3d12.990019!4d77.5556717!16s%2Fg%2F1ptx_nc3t",
   googleMapsCidUrl: "https://maps.google.com/?cid=9339352723700073523",
