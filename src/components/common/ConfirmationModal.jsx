@@ -8,43 +8,15 @@ export default function ConfirmationModal() {
   if (!confirmationModalData) return null;
 
   const isMedicine = confirmationModalData.type === 'medicine';
-  const { name, phone } = confirmationModalData;
+  const { name, phone, medicines, notes } = confirmationModalData;
+  const detailsText = isMedicine ? medicines : notes;
 
-  let waMessage = '';
-  let title = '';
-  let description = null;
+  const title = isMedicine ? 'Medicine Enquiry Ready' : 'Consultation Enquiry Ready';
+  const summaryLabel = isMedicine ? 'Medicines / Order' : 'Consultation Query';
 
-  if (isMedicine) {
-    const { medicines, fulfillment, brand } = confirmationModalData;
-    title = 'Medicine Enquiry Received';
-    description = (
-      <>
-        Thank you, <strong className="text-ink">{name}</strong>. Your inquiry for homoeopathic medicines ({brand || 'Genuine Brands'}, {fulfillment}) has been logged for {CLINIC_INFO.legalName}. Our pharmacy counter will review availability and notify you on <strong className="text-ink">{phone}</strong> shortly.
-      </>
-    );
-    waMessage = `Namaste! I submitted a medicine availability inquiry on ${CLINIC_INFO.name}:
-• Name: ${name}
-• Phone: ${phone}
-• Preference: ${fulfillment} (${brand || 'Genuine Brands'})
-• Medicine List:
-${medicines}
-Please confirm stock availability and pricing.`;
-  } else {
-    const { careArea, mode, timingWindow } = confirmationModalData;
-    title = 'Doctor Consultation Enquiry Received';
-    description = (
-      <>
-        Thank you, <strong className="text-ink">{name}</strong>. Your consultation inquiry regarding <strong className="text-sage-800">{careArea || 'General Health'}</strong> ({mode || 'In-Clinic'}, {timingWindow || 'Clinic Hours'}) has been received. Our clinic desk will check doctor availability and contact you on <strong className="text-ink">{phone}</strong>.
-      </>
-    );
-    waMessage = `Namaste! I submitted a doctor consultation inquiry on ${CLINIC_INFO.name}:
-• Name: ${name}
-• Phone: ${phone}
-• Care Area: ${careArea || 'General'}
-• Mode: ${mode || 'In-Clinic'}
-• Timing: ${timingWindow || 'Clinic Hours'}
-Please confirm doctor availability and timings.`;
-  }
+  const waMessage = isMedicine
+    ? `Namaste ${CLINIC_INFO.shortName}!\n• Name: ${name}\n• Phone: ${phone}\n• Medicines / Order:\n${medicines}`
+    : `Namaste ${CLINIC_INFO.shortName}!\n• Name: ${name}\n• Phone: ${phone}\n• Query:\n${notes || 'Consultation Enquiry'}`;
 
   const waLink = `https://wa.me/${CLINIC_INFO.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
 
@@ -60,38 +32,55 @@ Please confirm doctor availability and timings.`;
         className="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-sand space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="w-11 h-11 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center">
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="modal-title" className="font-serif text-xl font-semibold text-ink leading-tight">
+              {title}
+            </h3>
+            <p className="text-xs text-muted mt-0.5">
+              WhatsApp opened — tap <strong className="text-ink">Send</strong> there to reach our desk.
+            </p>
+          </div>
         </div>
 
-        <div>
-          <h3 id="modal-title" className="font-serif text-xl font-semibold text-ink">
-            {title}
-          </h3>
-          <p className="text-sm text-muted mt-1.5 leading-relaxed">
-            {description}
-          </p>
+        {/* Clean Key-Value Summary */}
+        <div className="rounded-xl bg-alabaster border border-sand p-3.5 text-xs space-y-2">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-muted">Name</span>
+            <span className="font-semibold text-ink text-right">{name}</span>
+          </div>
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-muted">Phone</span>
+            <span className="font-semibold text-ink text-right">{phone}</span>
+          </div>
+          {detailsText && (
+            <div className="pt-2 border-t border-sand/80 space-y-1">
+              <span className="text-muted block">{summaryLabel}</span>
+              <p className="font-medium text-ink leading-relaxed line-clamp-2 whitespace-pre-line">
+                {detailsText}
+              </p>
+            </div>
+          )}
         </div>
 
-        <div className="p-3 bg-sage-50 rounded-xl border border-sage-100 text-xs text-sage-900 flex items-center justify-between gap-3">
-          <span>Need instant confirmation on WhatsApp?</span>
+        <div className="flex items-center justify-end gap-2.5 pt-1">
           <a
             href={waLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-1.5 rounded-lg bg-sage-600 hover:bg-sage-700 text-white font-medium whitespace-nowrap transition-colors"
+            className="btn-outline"
           >
-            Chat Now
+            Reopen WhatsApp
           </a>
-        </div>
-
-        <div className="flex justify-end pt-2">
           <button
             type="button"
             onClick={() => setConfirmationModalData(null)}
-            className="px-5 py-2.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-sm font-medium transition-colors cursor-pointer"
+            className="btn-secondary"
           >
             Done
           </button>

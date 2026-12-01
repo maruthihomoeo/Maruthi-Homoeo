@@ -48,6 +48,19 @@ const HERO_SLIDES_FULL = [
     alt: 'Radiant woman experiencing natural skin, allergy and hormonal balance with homoeopathy',
     imgPosition: 'object-[72%_20%] sm:object-[65%_center] lg:object-center',
     isDarkBg: true
+  },
+  {
+    badge: 'Veterinary Homoeopathy',
+    hasDot: false,
+    title1: 'Gentle Care for',
+    title2: 'Pets & Animals.',
+    subtitle: 'Safe, steroid-free veterinary homoeopathic remedies in stock for dogs, cats, cattle & farm animals.',
+    primaryBtn: { label: 'Enquire Veterinary Medicines', action: 'contact', color: 'whatsapp' },
+    secondaryBtn: null,
+    image: '/images/hero-veterinary.jpg',
+    alt: 'Smiling children playing with a golden retriever dog and tabby kitten on a sunny garden lawn',
+    imgPosition: 'object-[68%_40%] sm:object-[65%_center] lg:object-center',
+    isDarkBg: true
   }
 ];
 

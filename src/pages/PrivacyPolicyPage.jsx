@@ -74,7 +74,7 @@ export default function PrivacyPolicyPage() {
           <h2 className="font-serif text-xl font-semibold text-ink">4. Data Storage & Retention</h2>
           <p>
             Enquiry data submitted through our form is transmitted directly to our WhatsApp business number
-            (<strong className="text-ink">+91 97400 09664</strong>) and is not stored on any server operated by this website.
+            (<strong className="text-ink">+91 88619 51616</strong>) and is not stored on any server operated by this website.
             WhatsApp messages are subject to WhatsApp's own Privacy Policy.
           </p>
           <p>
@@ -120,12 +120,12 @@ export default function PrivacyPolicyPage() {
             <p>7th Cross, Rajajinagar, Bengaluru – 560 010</p>
             <p>
               WhatsApp / Phone:{' '}
-              <a href="tel:+919740009664" className="text-sage-800 font-semibold hover:underline">
-                +91 97400 09664
-              </a>
-              {' / '}
               <a href="tel:+918861951616" className="text-sage-800 font-semibold hover:underline">
                 +91 88619 51616
+              </a>
+              {' / '}
+              <a href="tel:+919740009664" className="text-sage-800 font-semibold hover:underline">
+                +91 97400 09664
               </a>
             </p>
             <p>

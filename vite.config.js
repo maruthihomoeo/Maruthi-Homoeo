@@ -26,7 +26,7 @@ const ROUTE_META = [
   {
     slug: 'contact',
     title: 'Contact & Order Medicines | Maruthi Homoeo Centre, Rajajinagar',
-    description: 'Order genuine German & Indian homoeopathic medicines or book a doctor consultation at Maruthi Homoeo Centre, ESI Hospital Main Rd, Rajajinagar, Bengaluru. Call +91 97400 09664.'
+    description: 'Order genuine German & Indian homoeopathic medicines or book a doctor consultation at Maruthi Homoeo Centre, ESI Hospital Main Rd, Rajajinagar, Bengaluru. Call +91 88619 51616.'
   },
   {
     slug: 'privacy-policy',

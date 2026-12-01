@@ -88,7 +88,7 @@ export default function TermsPage() {
           <h2 className="font-serif text-xl font-semibold text-ink">5. WhatsApp Communication Consent</h2>
           <p>
             By submitting the enquiry form, you expressly consent to receive WhatsApp messages from
-            Maruthi Homoeo Centre (<strong className="text-ink">+91 97400 09664</strong>) regarding your enquiry.
+            Maruthi Homoeo Centre (<strong className="text-ink">+91 88619 51616</strong>) regarding your enquiry.
             These messages are strictly operational — no promotional or marketing messages will be sent without
             your further consent.
           </p>
@@ -138,12 +138,12 @@ export default function TermsPage() {
             <p>7th Cross, Rajajinagar, Bengaluru – 560 010</p>
             <p>
               WhatsApp / Phone:{' '}
-              <a href="tel:+919740009664" className="text-sage-800 font-semibold hover:underline">
-                +91 97400 09664
-              </a>
-              {' / '}
               <a href="tel:+918861951616" className="text-sage-800 font-semibold hover:underline">
                 +91 88619 51616
+              </a>
+              {' / '}
+              <a href="tel:+919740009664" className="text-sage-800 font-semibold hover:underline">
+                +91 97400 09664
               </a>
             </p>
             <p>

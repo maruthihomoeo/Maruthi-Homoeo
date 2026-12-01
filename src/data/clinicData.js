@@ -9,12 +9,12 @@ export const CLINIC_INFO = {
   city: "Bengaluru",
   tagline: "Authentic Homoeopathic Medicines, Wholesale Supply & Holistic Care",
   subtagline: "Authorized wholesale distributor, retail pharmacy dispensary, and classical homoeopathic clinic on ESI Hospital Main Road, Rajajinagar, Bengaluru.",
-  phone: "+91 97400 09664",
-  phoneRaw: "+919740009664",
-  phoneSecondary: "+91 88619 51616",
-  phoneSecondaryRaw: "+918861951616",
-  whatsappNumber: "919740009664",
-  whatsappUrl: "https://wa.me/919740009664",
+  phone: "+91 88619 51616",
+  phoneRaw: "+918861951616",
+  phoneSecondary: "+91 97400 09664",
+  phoneSecondaryRaw: "+919740009664",
+  whatsappNumber: "918861951616",
+  whatsappUrl: "https://wa.me/918861951616",
   email: "reddy@maruthihomoeo.com",
   googlePlaceId: "0x819c427457514433",
   googleMapsUrl: "https://www.google.com/maps/place/Maruthi+Homoeo+Centre+Pharmacy+-+Clinic+%7C+Online+Homoeo+medicines+-+Rajaji+Nagar/@12.990019,77.5556717,17z/data=!4m6!3m5!1s0x3bae3d8c9b5967ab:0x819c427457514433!8m2!3d12.990019!4d77.5556717!16s%2Fg%2F1ptx_nc3t",
@@ -306,7 +306,7 @@ export const FAQS = [
     id: "faq-courier-delivery",
     category: "Pharmacy & Orders",
     q: "Do you offer home delivery or courier across Bengaluru and pan-India?",
-    a: "Yes. Simply WhatsApp your prescription or required medicine list to +91 97400 09664. We confirm availability and pricing, dispense fresh in UV-protected amber glass, and dispatch via express courier across Bengaluru (same-day or next-day) and India Post / Speed Courier pan-India."
+    a: "Yes. Simply WhatsApp your prescription or required medicine list to +91 88619 51616. We confirm availability and pricing, dispense fresh in UV-protected amber glass, and dispatch via express courier across Bengaluru (same-day or next-day) and India Post / Speed Courier pan-India."
   },
   {
     id: "faq-diabetes-care",
@@ -342,7 +342,7 @@ export const FAQS = [
     id: "faq-doctor-timings",
     category: "Consultations & Clinic",
     q: "What are the doctor consultation timings and how do I consult?",
-    a: "Doctor consultations are available Monday to Saturday: Morning 10:00 AM – 1:30 PM and Evening 6:00 PM – 8:30 PM (Sunday Closed). You can walk in during these hours or send an advance enquiry on WhatsApp (+91 97400 09664) to confirm the doctor's schedule."
+    a: "Doctor consultations are available Monday to Saturday: Morning 10:00 AM – 1:30 PM and Evening 6:00 PM – 8:30 PM (Sunday Closed). You can walk in during these hours or send an advance enquiry on WhatsApp (+91 88619 51616) to confirm the doctor's schedule."
   },
   {
     id: "faq-case-taking",
@@ -366,7 +366,7 @@ export const FAQS = [
     id: "faq-location-address",
     category: "Pharmacy & Orders",
     q: "Where is Maruthi Homoeo Centre located and what is the nearest landmark?",
-    a: "We are located at Shop No: 244/B, ESI Hospital Main Rd, 2nd Block, 41st Cross, Rajajinagar, Bengaluru, Karnataka 560010 — near the Old Police Station and opposite Deepashree Clinical Lab. Call +91 97400 09664 if you need directions."
+    a: "We are located at Shop No: 244/B, ESI Hospital Main Rd, 2nd Block, 41st Cross, Rajajinagar, Bengaluru, Karnataka 560010 — near the Old Police Station and opposite Deepashree Clinical Lab. Call +91 88619 51616 if you need directions."
   },
   {
     id: "faq-sunday-hours",
@@ -384,13 +384,13 @@ export const FAQS = [
     id: "faq-wholesale-orders",
     category: "Pharmacy & Orders",
     q: "How can doctors or pharmacies place wholesale and bulk orders?",
-    a: "Maruthi Homoeo Centre is an authorized wholesale distributor supplying clinics, practitioners, and dispensaries across Bengaluru and Karnataka. Send your clinic name and required stock list on WhatsApp (+91 97400 09664) for wholesale pricing and dispatch."
+    a: "Maruthi Homoeo Centre is an authorized wholesale distributor supplying clinics, practitioners, and dispensaries across Bengaluru and Karnataka. Send your clinic name and required stock list on WhatsApp (+91 88619 51616) for wholesale pricing and dispatch."
   },
   {
     id: "faq-appointment-fees",
     category: "Consultations & Clinic",
     q: "Do I need a prior appointment and what are the consultation charges?",
-    a: "Walk-in patients are welcome during doctor hours (Mon–Sat: 10:00 AM – 1:30 PM & 6:00 PM – 8:30 PM). For advance slot confirmation, video consultations, or current consultation & medicine charges, please message us directly on WhatsApp at +91 97400 09664."
+    a: "Walk-in patients are welcome during doctor hours (Mon–Sat: 10:00 AM – 1:30 PM & 6:00 PM – 8:30 PM). For advance slot confirmation, video consultations, or current consultation & medicine charges, please message us directly on WhatsApp at +91 88619 51616."
   },
   {
     id: "faq-conditions-treated",
