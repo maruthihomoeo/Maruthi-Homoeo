@@ -102,7 +102,7 @@ export default function HomePage({ onOpenWhatsApp }) {
                     className={`w-full h-full object-cover ${slide.imgPosition || 'object-center'}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/60 to-ink/25 sm:bg-gradient-to-r sm:from-ink/90 sm:via-ink/55 sm:to-transparent flex items-end sm:items-center pb-16 sm:pb-8">
-                    <div className="max-w-7xl mx-auto w-full px-5 sm:px-14 lg:px-20 py-6 sm:py-0">
+                    <div className="max-w-7xl mx-auto w-full px-5 sm:px-20 lg:px-24 py-6 sm:py-0">
                       <div className="max-w-2xl space-y-3.5 sm:space-y-5 text-white">
                         <span className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-saffron-400/35 text-sage-200 text-xs font-semibold">
                           {slide.hasDot && <span className="w-2 h-2 rounded-full bg-saffron-400 animate-pulse"></span>}
@@ -182,29 +182,27 @@ export default function HomePage({ onOpenWhatsApp }) {
             ))}
           </div>
 
-          {/* Desktop Carousel Side Arrows Anchored Near Content Container */}
-          <div className="hidden sm:block pointer-events-none absolute inset-y-0 inset-x-0 max-w-7xl mx-auto z-20">
-            <button
-              type="button"
-              onClick={prevSlide}
-              aria-label="Previous Slide"
-              className="pointer-events-auto absolute left-3 lg:left-4 top-1/2 -translate-y-1/2 btn-icon shadow-lg backdrop-blur-md"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              onClick={nextSlide}
-              aria-label="Next Slide"
-              className="pointer-events-auto absolute right-3 lg:right-4 top-1/2 -translate-y-1/2 btn-icon shadow-lg backdrop-blur-md"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
+          {/* Desktop Carousel Side Arrows Anchored to Hero Edges */}
+          <button
+            type="button"
+            onClick={prevSlide}
+            aria-label="Previous Slide"
+            className="hidden sm:flex absolute left-4 sm:left-6 lg:left-8 top-1/2 -translate-y-1/2 z-20 btn-icon shadow-lg backdrop-blur-md"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={nextSlide}
+            aria-label="Next Slide"
+            className="hidden sm:flex absolute right-4 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 z-20 btn-icon shadow-lg backdrop-blur-md"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
 
           {/* Centered Hero Pagination Indicators (Desktop & Mobile) */}
           <div className="flex absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 items-center gap-2 bg-ink/40 backdrop-blur-sm px-3 py-1.5 rounded-full">
