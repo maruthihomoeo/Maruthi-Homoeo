@@ -112,7 +112,7 @@ export default function TreatmentsPage() {
           </h1>
 
           <p className="text-muted text-xs sm:text-base leading-relaxed">
-            Constitutional homoeopathic care for metabolic, renal, digestive, joint, skin, respiratory, women&apos;s, and pediatric health — without steroid suppression.
+            Constitutional homoeopathic care for metabolic, renal, digestive, joint, skin, respiratory, women&apos;s, pediatric, and veterinary animal health — without steroid suppression.
           </p>
         </div>
 
@@ -151,7 +151,7 @@ export default function TreatmentsPage() {
                 type="text"
                 value={searchTerm}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Search conditions (diabetes, skin, migraine...)"
+                placeholder="Search conditions (diabetes, skin, migraine, veterinary...)"
                 className="w-full pl-10 pr-8 py-2.5 rounded-xl border border-sand bg-alabaster text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-saffron-500 focus:bg-white transition-all"
               />
               {searchTerm && (

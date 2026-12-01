@@ -64,7 +64,7 @@ export default function FaqPage({ onOpenWhatsApp }) {
         </h1>
 
         <p className="text-muted text-xs sm:text-base max-w-2xl mx-auto leading-relaxed">
-          Quick answers on genuine German dilutions, orders, courier delivery, and doctor consultations.
+          Quick answers on genuine German dilutions, human &amp; veterinary orders, courier delivery, and doctor consultations.
         </p>
       </div>
 
@@ -86,7 +86,7 @@ export default function FaqPage({ onOpenWhatsApp }) {
                 type="text"
                 value={faqSearchTerm}
                 onChange={(e) => setFaqSearchTerm(e.target.value)}
-                placeholder="Search (steroids, courier, timings...)"
+                placeholder="Search (steroids, courier, veterinary, timings...)"
                 className="w-full pl-10 pr-8 py-2.5 rounded-xl border border-sand bg-alabaster text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-saffron-500 focus:bg-white transition-all"
               />
               {faqSearchTerm && (

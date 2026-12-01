@@ -347,7 +347,7 @@ export default function HomePage({ onOpenWhatsApp }) {
                 <div>
                   <h3 className="font-serif text-base sm:text-xl font-semibold text-ink">In-House Dispensary</h3>
                   <p className="text-xs text-muted mt-1 sm:mt-1.5 leading-relaxed">
-                    Authentic German mother tinctures and sterile micro-dilutions (Schwabe, Reckeweg) prepared fresh at our clinic counter.
+                    Authentic German mother tinctures, human &amp; veterinary dilutions (Schwabe, Reckeweg) prepared fresh at our counter.
                   </p>
                 </div>
               </div>
@@ -360,9 +360,9 @@ export default function HomePage({ onOpenWhatsApp }) {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="font-serif text-base sm:text-xl font-semibold text-ink">Child &amp; Family Care</h3>
+                  <h3 className="font-serif text-base sm:text-xl font-semibold text-ink">Child, Family &amp; Pet Care</h3>
                   <p className="text-xs text-muted mt-1 sm:mt-1.5 leading-relaxed">
-                    Sweet globules children take willingly. Non-drowsy, zero habit-forming remedies safe for all age groups.
+                    Sweet globules and gentle veterinary remedies — non-drowsy, steroid-free care safe for kids, seniors &amp; pets.
                   </p>
                 </div>
               </div>
@@ -462,7 +462,7 @@ export default function HomePage({ onOpenWhatsApp }) {
                 Start Your Healing Journey Today
               </h2>
               <p className="text-sm sm:text-base text-muted max-w-xl mx-auto leading-relaxed">
-                Consult in-clinic in {CLINIC_INFO.locality} or book a video session from home.
+                Consult in-clinic in {CLINIC_INFO.locality}, enquire for veterinary remedies, or book a video session from home.
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 relative z-10">

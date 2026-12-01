@@ -90,10 +90,10 @@ export default function AboutPage() {
               <span className="italic font-normal text-sage-800">Precision in Practice.</span>
             </h1>
             <p className="text-muted text-sm sm:text-base leading-relaxed">
-              Established in <strong className="text-ink font-semibold">2004</strong> on ESI Hospital Main Road in Rajajinagar, Bengaluru, <strong className="text-ink font-semibold">{CLINIC_INFO.shortName}</strong> has served families, pharmacies, and medical practitioners for over two decades as authorized <strong className="text-ink font-semibold">dealers and wholesale distributors of homoeopathic medicines</strong>, alongside our retail dispensary and classical clinic.
+              Established in <strong className="text-ink font-semibold">2004</strong> on ESI Hospital Main Road in Rajajinagar, Bengaluru, <strong className="text-ink font-semibold">{CLINIC_INFO.shortName}</strong> has served families, pet &amp; veterinary caregivers, pharmacies, and medical practitioners for over two decades as authorized <strong className="text-ink font-semibold">dealers and wholesale distributors of homoeopathic medicines</strong>, alongside our retail dispensary and classical clinic.
             </p>
             <p className="text-muted text-xs sm:text-sm leading-relaxed border-l-2 border-saffron-500 pl-3.5 py-0.5">
-              Guided locally by <strong className="text-ink font-medium">Mr. Reddy</strong> alongside consulting physicians including <strong className="text-ink font-medium">Dr. Akshata</strong>, we supply 100% genuine German remedies (Dr. Reckeweg, Dr. Willmar Schwabe, ADEL) and verified Indian formulations paired with unhurried 1-on-1 consultations.
+              Guided locally by <strong className="text-ink font-medium">Mr. Reddy</strong> alongside consulting physicians including <strong className="text-ink font-medium">Dr. Akshata</strong>, we supply 100% genuine German remedies (Dr. Reckeweg, Dr. Willmar Schwabe, ADEL) and verified Indian &amp; veterinary formulations paired with unhurried 1-on-1 consultations.
             </p>
           </div>
 
@@ -287,7 +287,7 @@ export default function AboutPage() {
               Wholesale Distributor
             </h3>
             <p className="text-xs text-muted leading-relaxed">
-              Authorized state stockist supplying genuine German and Indian homoeopathic medicines to 100+ practicing doctors, dispensaries, and clinics across Karnataka with original factory-sealed cases.
+              Authorized state stockist supplying genuine German, Indian, and veterinary homoeopathic medicines to 100+ practicing doctors, dispensaries, and clinics across Karnataka with original factory-sealed cases.
             </p>
           </div>
 
@@ -300,7 +300,7 @@ export default function AboutPage() {
               Retail Pharmacy
             </h3>
             <p className="text-xs text-muted leading-relaxed">
-              Walk-in apothecary on ESI Hospital Main Road stocking over 3,000+ sealed remedies, Reckeweg drops R1–R89, and mother tinctures dispensed fresh in UV amber glass with pure cane sugar globules.
+              Walk-in apothecary on ESI Hospital Main Road stocking over 3,000+ sealed remedies, Reckeweg drops R1–R89, mother tinctures, and gentle veterinary remedies for pets &amp; domestic animals.
             </p>
           </div>
 

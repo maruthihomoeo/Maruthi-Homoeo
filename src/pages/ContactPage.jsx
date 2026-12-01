@@ -88,7 +88,7 @@ export default function ContactPage() {
           Contact &amp; Enquiries
         </h1>
         <p className="text-xs sm:text-sm text-muted leading-relaxed">
-          Authorized dealers &amp; wholesale distributors of homoeopathic medicines. Order retail or bulk medicines, or consult our experienced physicians.
+          Authorized dealers &amp; wholesale distributors of homoeopathic medicines. Order human or veterinary remedies, retail or bulk, or consult our experienced physicians.
         </p>
       </div>
 
@@ -338,7 +338,7 @@ export default function ContactPage() {
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={
                   enquiryType === 'medicine'
-                    ? 'e.g., Schwabe Arnica 200CH, Dr. Reckeweg R41, retail or wholesale order...'
+                    ? 'e.g., Schwabe Arnica 200CH, Reckeweg R41, veterinary drops, retail or wholesale order...'
                     : 'e.g., Briefly share your symptoms or preferred in-clinic / video consultation time...'
                 }
                 className="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-alabaster text-sm focus:outline-none focus:ring-2 focus:ring-saffron-500"
@@ -428,7 +428,7 @@ export default function ContactPage() {
                   <span className="px-2 py-0.5 rounded-full bg-white border border-sand text-xs text-muted font-medium">Mon – Sat</span>
                 </p>
                 <p className="text-sm font-semibold text-ink">{CLINIC_INFO.timings.pharmacy}</p>
-                <p className="text-xs text-muted">Genuine German &amp; Indian remedies in-stock.</p>
+                <p className="text-xs text-muted">Genuine German, Indian &amp; veterinary remedies in-stock.</p>
               </div>
 
               {/* Doctor Hours */}

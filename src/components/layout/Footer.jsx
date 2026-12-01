@@ -32,7 +32,7 @@ export default function Footer() {
               <BrandLogo variant="light" size="lg" />
             </a>
             <p className="text-xs text-sage-200 leading-relaxed max-w-xs text-center sm:text-left">
-              Licensed homoeopathic pharmacy, wholesale distributor &amp; clinic in Rajajinagar, Bengaluru.
+              Licensed homoeopathic pharmacy, wholesale distributor, veterinary stockist &amp; clinic in Rajajinagar, Bengaluru.
             </p>
             <div className="w-full max-w-xs h-px bg-gradient-to-r from-transparent via-sage-700/70 to-transparent mt-2 sm:hidden" />
           </div>

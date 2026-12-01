@@ -16,7 +16,7 @@ const ROUTE_META = [
   {
     slug: 'treatments',
     title: 'Treatments & Conditions | Maruthi Homoeo, Rajajinagar Bengaluru',
-    description: 'Explore gentle, steroid-free homoeopathic care at Maruthi Homoeo for diabetes, kidney stones, hypertension, arthritis, skin, hair fall, allergies, PCOS, thyroid & pediatric immunity.'
+    description: 'Explore gentle, steroid-free homoeopathic care at Maruthi Homoeo for diabetes, kidney stones, hypertension, arthritis, skin, hair fall, allergies, PCOS, thyroid, pediatric & veterinary care.'
   },
   {
     slug: 'faq',

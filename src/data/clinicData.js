@@ -163,7 +163,8 @@ export const TREATMENT_CATEGORIES = [
   "Skin & Hair",
   "Respiratory & Allergies",
   "Women & Pediatric",
-  "Stress & Neurological"
+  "Stress & Neurological",
+  "Veterinary Care"
 ];
 
 export const TREATMENTS = [
@@ -286,6 +287,14 @@ export const TREATMENTS = [
     summary: "Constitutional remedies for severe throbbing migraine headaches, tension headaches, restlessness, mild anxiety, and restorative deep sleep without daytime drowsiness.",
     tags: ["Migraine", "Headache", "Insomnia", "Stress Relief"],
     image: "/images/treatments/stress-migraine.jpg"
+  },
+  {
+    id: "veterinary-care",
+    category: "Veterinary Care",
+    title: "Veterinary & Pet Homoeopathy",
+    summary: "Gentle, steroid-free veterinary homoeopathic remedies for dogs, cats, cattle, and domestic animals — supporting skin itching, allergies, digestive upsets, mastitis, fever, joint stiffness, and recovery.",
+    tags: ["Veterinary", "Pets & Dogs", "Cattle Care", "Animal Health"],
+    image: "/images/treatments/veterinary-animal-care.jpg"
   }
 ];
 
@@ -396,7 +405,13 @@ export const FAQS = [
     id: "faq-conditions-treated",
     category: "Consultations & Clinic",
     q: "What health conditions do your homoeopathic doctors treat?",
-    a: "Our doctors provide classical constitutional care for skin & hair (eczema, psoriasis, hair fall, dandruff), allergies & respiratory (sinusitis, allergic rhinitis, asthma), metabolic & lifestyle (diabetes support, thyroid, hypertension), digestive & renal (kidney stones, fatty liver, piles, acidity/IBS), arthritis & joint pain, women's PCOS, pediatric immunity, and migraine/insomnia."
+    a: "Our doctors provide classical constitutional care for skin & hair (eczema, psoriasis, hair fall, dandruff), allergies & respiratory (sinusitis, allergic rhinitis, asthma), metabolic & lifestyle (diabetes support, thyroid, hypertension), digestive & renal (kidney stones, fatty liver, piles, acidity/IBS), arthritis & joint pain, women's PCOS, pediatric immunity, migraine/insomnia, and we also stock veterinary homoeopathic medicines for domestic pets and animals."
+  },
+  {
+    id: "faq-veterinary-care",
+    category: "Medicines & Safety",
+    q: "Do you stock homoeopathic medicines for pets and veterinary animal care?",
+    a: "Yes! We stock safe, steroid-free veterinary homoeopathic dilutions, mother tinctures, and specialty combinations for dogs, cats, cattle, and domestic animals — supporting skin itching, ticks/allergies, digestion, joint stiffness, fever, mastitis, and immunity. Message us on WhatsApp (+91 88619 51616) with your requirements."
   }
 ];
 
@@ -413,10 +428,12 @@ export const BOT_QUICK_QUESTIONS = [
   { label: "Order / Courier", query: "Do you offer home delivery or courier?" },
   { label: "Brands Stocked", query: "Which homoeopathic medicine brands do you stock?" },
   { label: "Zero Steroids?", query: "Do homoeopathic medicines contain any steroids?" },
+  { label: "Veterinary Meds", query: "Do you stock homoeopathic medicines for pets and veterinary animal care?" },
   { label: "Wholesale Orders", query: "How can clinics place wholesale orders?" }
 ];
 
 export const BOT_KEYWORD_MAP = {
+  "faq-veterinary-care": ["vet", "veterinary", "animal", "animals", "pet", "pets", "dog", "dogs", "cat", "cats", "cow", "cattle", "livestock", "puppy", "kitten", "mastitis"],
   "faq-location-address": ["address", "location", "locate", "located", "where", "landmark", "map", "directions", "rajajinagar", "esi", "hospital", "road", "block", "pincode", "560010", "reach", "visit", "near"],
   "faq-sunday-hours": ["sunday", "open", "opening", "close", "closing", "closed", "pharmacy", "store", "shop", "hours", "today", "saturday", "monday", "weekend", "when"],
   "faq-doctor-timings": ["doctor", "physician", "dr", "akshata", "consultation", "consult", "morning", "evening", "schedule", "timing", "timings", "hours", "available", "slot", "when"],
@@ -475,6 +492,7 @@ export const TRUST_BADGES = [
   "3,000+ Remedies in Stock · Rajajinagar 2nd Block",
   "Fresh Cane Sugar Globules in UV Amber Glass",
   "Safe for Children, Pregnant Mothers & Seniors",
+  "Veterinary Homoeopathic Remedies for Pets & Animals",
   "Mon–Sat 10:00 AM – 8:30 PM · Walk-Ins Welcomed",
   "Express Courier Across Bengaluru & Pan-India"
 ];
